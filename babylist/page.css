@@ -1555,3 +1555,11 @@ body #people > .sub { font-weight: 700; letter-spacing: -.005em; color: var(--in
 body.gallery .work .cap .d { font-size: clamp(1rem, 1.12vw, 1.0625rem); line-height: 1.5; max-width: none; }
 body.gallery .work .cap .d strong { display: inline; font-weight: 700; }
 body.gallery .work .cap .m { display: block; font-size: .85rem; margin-top: .45rem; }
+
+/* project rows: the bold line on its own line (no colon), the description smaller and lighter below it */
+body .work .cap .d strong { display: block; font-weight: 700; color: var(--ink); margin-bottom: .3rem; }
+body .work .cap .d .dt { display: block; color: #5a5a5a; }
+body.text-only .work .cap .d strong { font-size: clamp(1.15rem, 1.45vw, 1.3rem); line-height: 1.35; }
+body.text-only .work .cap .d .dt { font-size: clamp(1rem, 1.15vw, 1.0625rem); line-height: 1.55; }
+body.gallery .work .cap .d strong { font-size: clamp(1.05rem, 1.25vw, 1.15rem); line-height: 1.35; }
+body.gallery .work .cap .d .dt { font-size: clamp(.94rem, 1vw, .97rem); line-height: 1.55; }

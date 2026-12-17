@@ -105,7 +105,7 @@
       ? `<div class="split">${stack}<ul class="work">${s.work.map(byId).map((p, i, all) => `
           <li${i === 0 ? ' class="lead"' : ""}><button type="button" data-open="${p.id}" aria-haspopup="dialog">
             <span data-co="${(p.company || "").toLowerCase().replace(/[^a-z]+/g, "")}" class="shot${p.img ? "" : " blank"}${p.thumb ? " fit-crop" : p.fit ? " fit-" + p.fit : ""}${p.stage && p.stage.bg ? " tinted" : ""}"${p.stage && p.stage.bg ? ` style="--c1:${p.stage.bg[0]};--c2:${p.stage.bg[1]};--c3:${p.stage.bg[2]};--c4:${p.stage.bg[3]}"` : ""}>${p.stage && p.stage.bg ? `<span class="dbg" aria-hidden="true"><i></i><i></i><i></i></span>` : ""}${p.thumb ? `<img src="${p.thumb}" alt="${esc(p.alt)}" loading="lazy" class="crop">` : media(p, 1000)}<span class="peek" aria-hidden="true">Open project</span></span>
-            <span class="cap"><span class="ttl"><span class="n">${esc((s.names || {})[p.id] || p.name || p.title)}</span><span class="co">${esc(meta(p))}${p.year ? "" : ` <span class="todo">year?</span>`}</span></span><span class="d"><strong>${rv((s.names || {})[p.id] || p.name || p.title, (RV.names || {})[p.id])}:</strong> ${rv(p.why, (RV.why || {})[p.id])}</span>${(p.fill || []).map(f => `<span class="fill"><span class="todo">${esc(f)}</span></span>`).join("")}<span class="m"><span>${esc(meta(p))}</span>${p.year ? "" : ` <span class="todo">add year</span>`}</span><span class="go"><span class="go-t">See the work</span> <span aria-hidden="true">→</span></span></span>
+            <span class="cap"><span class="ttl"><span class="n">${esc((s.names || {})[p.id] || p.name || p.title)}</span><span class="co">${esc(meta(p))}${p.year ? "" : ` <span class="todo">year?</span>`}</span></span><span class="d"><strong>${rv((s.names || {})[p.id] || p.name || p.title, (RV.names || {})[p.id])}</strong> <span class="dt">${rv(p.why, (RV.why || {})[p.id])}</span></span>${(p.fill || []).map(f => `<span class="fill"><span class="todo">${esc(f)}</span></span>`).join("")}<span class="m"><span>${esc(meta(p))}</span>${p.year ? "" : ` <span class="todo">add year</span>`}</span><span class="go"><span class="go-t">See the work</span> <span aria-hidden="true">→</span></span></span>
           </button></li>`).join("")}</ul></div>`
       : `<ul class="points" style="--rows:${Math.ceil(s.points.length / 2)}">${s.points.map((t, i) =>
           `<li${(s.todo || []).includes(i) ? ' class="todo-li"' : ""}><span${(s.todo || []).includes(i) ? ' class="todo"' : ""}>${rv(t, (RV.points || {})[i])}</span></li>`).join("")}</ul>`;
@@ -489,7 +489,7 @@
 
 /* no orphans: join the last two words of each text block with a no-break space (backs up text-wrap: pretty) */
 (function () {
-  const sel = "h1, h2, h3, p, li, dd, figcaption, .lede, .pitch, .note, .sub, .work .d, .claim, .foot span";
+  const sel = "h1, h2, h3, p, li, dd, figcaption, .lede, .pitch, .note, .sub, .work .d, .work .d strong, .work .d .dt, .claim, .foot span";
   const glue = el => {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     let last = null;
