@@ -1451,3 +1451,5 @@ strong del.rv-old + ins.rv-new { display: inline; margin: 0 0 0 .35rem; padding:
 .hero-grid.textonly .pitch { max-width: 44rem; }
 body .work .cap .d, body .hero .pitch, body .points li, body #why .sub, body .contact .sub, body .block > .sub { font-size: clamp(1.05rem, 1.32vw, 1.1875rem); line-height: 1.55; }
 body.text-only .work .cap .d, body .hero .hero-grid.textonly .pitch { font-size: clamp(1.05rem, 1.32vw, 1.1875rem); line-height: 1.55; }
+/* body text up to about 20.5px now that rows are one sentence */
+body.text-only .work .cap .d, body .hero .hero-grid.textonly .pitch, body .points li, body #why .sub, body .contact .sub, body .block > .sub { font-size: clamp(1.1rem, 1.42vw, 1.28rem); line-height: 1.5; }
