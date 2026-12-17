@@ -1527,3 +1527,12 @@ body #people > .sub { font-weight: 700; letter-spacing: -.005em; color: var(--in
 .dbar i { width: max(5px, 1cqw); height: max(5px, 1cqw); }
 .dbar b { font-size: max(6px, 1.15cqw); transform: translateX(-2.4cqw); border-radius: max(3px, .6cqw); }
 .dpiece { border-radius: max(6px, 1.3cqw); }
+
+/* ---------- Board: one still color card with all the pieces together ---------- */
+.board { position: relative; width: 100%; margin: 0; border-radius: clamp(14px, 1.8vw, 22px); overflow: hidden; isolation: isolate; container-type: inline-size;
+  box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 30px 60px -30px rgba(20, 14, 50, .45); }
+.bpiece { position: absolute; display: block; opacity: 0; transform: translateY(10px); transition: opacity .7s ease calc(var(--q) * .12s), transform .9s cubic-bezier(.22, .9, .25, 1) calc(var(--q) * .12s); }
+.board.in .bpiece { opacity: 1; transform: none; }
+.bpiece .dpiece { width: 100%; }
+.btag { position: absolute; left: 0; bottom: calc(100% + 1cqw); color: rgba(255,255,255,.92); font: 600 max(7.5px, 1.35cqw)/1.1 var(--sans); letter-spacing: .01em; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .bpiece { transition: none; opacity: 1; transform: none; } }

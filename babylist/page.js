@@ -183,6 +183,26 @@
         st.querySelectorAll("img[data-k]").forEach(im => { const u = urls[+im.dataset.k]; im.src = u || fr[+im.dataset.k].img; });
         requestAnimationFrame(() => requestAnimationFrame(() => st.classList.add("in")));
       });
+    } else if (p.stage && p.stage.board) {
+      /* Board: one still card on a soft blurred color field, with every piece of the work laid out together */
+      const fr = p.stage.frames, b = p.stage.board, pc = v => (v * 100).toFixed(3) + "%", bg = p.stage.bg || ["#2a2160", "#6b4fe0", "#3f8fd0", "#e9b48f"];
+      const H = 100 / b.ar;
+      m.className = "p-media deckm";
+      m.innerHTML = `<figure class="board" style="aspect-ratio:${b.ar};--c1:${bg[0]};--c2:${bg[1]};--c3:${bg[2]};--c4:${bg[3]}">
+        <span class="dbg" aria-hidden="true"><i></i><i></i><i></i></span>
+        ${b.at.map(([n, x, y, w], q) => { const f = fr[n], [cx, cy, cw, ch] = f.crop, ar = (cw * f.size[0]) / (ch * f.size[1]);
+          return `<span class="bpiece" style="left:${x}%;top:${(y / H * 100).toFixed(2)}%;width:${w}%;--q:${q}">
+            ${f.tag ? `<span class="btag">${esc(f.tag)}</span>` : ""}
+            <span class="dpiece${f.chrome ? " chrome" : ""}">${f.chrome ? `<span class="dbar" aria-hidden="true"><i></i><i></i><i></i><b>${esc(f.url || "")}</b></span>` : ""}<span class="dwin" style="aspect-ratio:${ar.toFixed(4)}"><img src="${f.img}" alt="${esc(f.alt)}" decoding="async" style="width:${pc(1 / cw)};left:${pc(-cx / cw)};top:${pc(-cy / ch)}"></span></span>
+          </span>`; }).join("")}
+      </figure>`;
+      const st = $(".board", m), pieces = $$(".bpiece", st);
+      const token = ctl.tok = {};
+      Promise.all(fr.map(raster)).then(urls => {
+        if (ctl.tok !== token) return;
+        b.at.forEach(([n], q) => { const u = urls[n]; if (!u) return; const im = $(".dwin img", pieces[q]); im.src = u; im.style.cssText = "width:100%;left:0;top:0"; });
+        requestAnimationFrame(() => requestAnimationFrame(() => st.classList.add("in")));
+      });
     } else if (p.stage && p.stage.deck) {
       /* Deck: one rounded card per step on a soft blurred color field; the next card tilts up into place, the last tilts away */
       const fr = p.stage.frames, pc = v => (v * 100).toFixed(3) + "%", bg = p.stage.bg || ["#2a2160", "#6b4fe0", "#3f8fd0", "#e9b48f"];
