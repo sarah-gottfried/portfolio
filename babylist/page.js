@@ -4,7 +4,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const V2 = true; /* the page ships as V2 only */
   window.__mountStage = (id, el, ctl) => mount(byId(id), el, ctl);
-  const CYCLE = true; /* sections show only bold lines and cycle through one open item; false = the full list (tag babylist-full-v2) */
+  const CYCLE = false; /* sections show only bold lines and cycle through one open item; false = the full list (tag babylist-full-v2) */
   const P = window.PROJECTS, S = V2 ? window.SECTIONS_V2 : window.SECTIONS;
   if (V2 && window.HERO_V2) { $(".hero .lede").textContent = window.HERO_V2.lede; $(".hero .note").textContent = window.HERO_V2.note; $(".hero .note").hidden = !window.HERO_V2.note;
     /* V2: bigger logos, and only the four companies plus Carnegie Mellon */
