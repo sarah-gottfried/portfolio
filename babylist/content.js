@@ -315,7 +315,7 @@ window.PROJECTS = [
     company: "Hinge Health", year: "2024",
     badges: ["Vision"],
     title: "A vision for AI-powered personalization",
-    why: "As Hinge Health set out to bring AI into the member experience, the personalization team asked me to help craft a vision. With a growing designer, we created AI guidelines and concepts and user-tested them. The ideas went straight onto their roadmap, and teams across the company still use the guidelines to design AI features members can trust.",
+    why: "Hinge Health’s personalization team asked me to help craft a vision for bringing AI into the member experience. With a growing designer, we created and user-tested AI guidelines and concepts. The ideas went straight onto their roadmap, and teams across the company still use the guidelines.",
     stage: { hold: 0.75, drift: true, frames: [
       { img: "img/hinge-ai-home.webp", mframe: true, notag: true, size: [398, 852], crop: [0.0101, 0.0023, 0.9799, 0.9906], front: [0.5, 0.375, 1.12], past: [0.5, 0.375, 1.12, 0],
         tag: "A home built around you", label: "A home screen built around each member’s goals and interests", alt: "Concept home screen: “Morning, Rowan,” a weather-based suggestion to walk outside, Rowan’s program for shoulder and back, and “For you” stretches chosen because of an interest in tennis" },
