@@ -1415,3 +1415,13 @@ strong del.rv-old + ins.rv-new { display: inline; margin: 0 0 0 .35rem; padding:
 .cy-img:hover img { transform: scale(1.03); }
 @media (max-width: 760px) { .cy-in { grid-template-columns: 1fr; gap: 0; } .cy-img { max-width: 26rem; } }
 @media (prefers-reduced-motion: reduce) { .cy-b, .cy-in { transition: none; } }
+/* the open item's right side is the project's own stage (same as the panel) */
+.cy-in { grid-template-columns: minmax(0, 1fr) minmax(0, 32rem); }
+.cy-media.p-media { aspect-ratio: 920 / 690; display: block; overflow: hidden; background: #0c0c0c; border-radius: 18px; margin: .1rem 0 1.6rem; cursor: pointer; }
+.cy-media.p-media.staged { overflow: hidden; background: none; }
+.cy-media .stage { width: 100%; }
+@media (max-width: 760px) { .cy-in { grid-template-columns: 1fr; } }
+.cy-media.p-media { aspect-ratio: auto; background: none; overflow: visible; border-radius: 0; }
+.cy-media { display: block; margin: .1rem 0 1.6rem; cursor: pointer; }
+.cy-media > .p-media { aspect-ratio: auto; background: none; overflow: visible; }
+.cy-media > .p-media:not(.staged) { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 18px; background: #0c0c0c; }

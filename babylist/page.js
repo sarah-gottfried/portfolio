@@ -3,6 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const V2 = true; /* the page ships as V2 only */
+  window.__mountStage = (id, el, ctl) => mount(byId(id), el, ctl);
   const CYCLE = true; /* sections show only bold lines and cycle through one open item; false = the full list (tag babylist-full-v2) */
   const P = window.PROJECTS, S = V2 ? window.SECTIONS_V2 : window.SECTIONS;
   if (V2 && window.HERO_V2) { $(".hero .lede").textContent = window.HERO_V2.lede; $(".hero .note").textContent = window.HERO_V2.note; $(".hero .note").hidden = !window.HERO_V2.note;
@@ -97,7 +98,7 @@
         <div class="cy-b" id="cy-${s.id}-${i}" role="region" aria-labelledby="cy-${s.id}-${i}-h"><div class="cy-in">
           <div class="cy-t"><p class="cy-d">${esc(p.why)}</p><p class="cy-m">${esc(meta(p))}</p>
             <button type="button" class="cy-go" data-open="${p.id}" aria-haspopup="dialog">See the work <span aria-hidden="true">→</span></button></div>
-          ${src ? `<button type="button" class="cy-img" data-open="${p.id}" aria-haspopup="dialog" tabindex="-1" aria-hidden="true"><img src="${src}" alt="" loading="lazy" decoding="async"></button>` : ""}
+          <div class="cy-media" data-id="${p.id}"><div class="p-media"></div></div>
         </div></div>
       </li>`; }).join("")}</ul></div>`;
     const body = s.work && CYCLE ? cyc()
@@ -161,10 +162,9 @@
   };
   (window.requestIdleCallback || (cb => setTimeout(cb, 800)))(() => P.forEach(p => p.stage && p.stage.frames.forEach(raster)));
 
-  function fill(id) {
-    const p = byId(id); openId = id;
-    $("#p-meta").textContent = meta(p);
-    const m = $("#p-media");
+  /* builds a project's media (the gray stage and its pieces) into m; ctl holds that slot's timers */
+  function mount(p, m, ctl) {
+    clearTimeout(ctl.zt); clearTimeout(ctl.zd); ctl.tok = {};
     m.className = "p-media" + (p.img ? "" : " blank") + (p.fit ? " fit-" + p.fit : "") + (p.stage ? " staged" : "");
     m.innerHTML = media(p, 1500);
     if (p.stage && p.stage.wall) {
@@ -178,9 +178,9 @@
         return `<figure class="wpiece${f.chrome ? " chrome" : ""}${f.mframe ? " mframe" : ""}" style="--x:${f.at[0]};--y:${f.at[1]};--w:${f.at[2]};--k:${k}"><span class="sbody">${f.chrome ? `<span class="sbar" aria-hidden="true"><i></i><i></i><i></i></span>` : ""}<span class="swin" style="aspect-ratio:${ar.toFixed(4)}"><img src="${f.img}" alt="" decoding="async" style="width:${pc(1 / w)};left:${pc(-x / w)};top:${pc(-y / h)}">${covers}</span></span></figure>`;
       }).join("")}</div>` : ""}</div>`;
       const st = $(".stage", m);
-      const token = fill.tok = {};
+      const token = ctl.tok = {};
       Promise.all(fr.map(raster)).then(urls => {
-        if (fill.tok !== token) return;
+        if (ctl.tok !== token) return;
         st.querySelectorAll("img[data-k]").forEach(im => { const u = urls[+im.dataset.k]; im.src = u || fr[+im.dataset.k].img; });
         requestAnimationFrame(() => requestAnimationFrame(() => st.classList.add("in")));
       });
@@ -218,18 +218,18 @@
         st.classList.toggle("after", fr.some((f, k) => f.after && k <= i));
       };
       const loop = !!p.stage.carousel;
-      const auto = i => { show(i); if (!loop && i === fr.length - 1) fill.zd = setTimeout(() => st.classList.add("settled"), 1600); if (loop || i < fr.length - 1) fill.zt = setTimeout(() => auto((i + 1) % fr.length), fr[i].hold != null ? fr[i].hold * 1000 : hold); };
-      clearTimeout(fill.zt); clearTimeout(fill.zd);
+      const auto = i => { show(i); if (!loop && i === fr.length - 1) ctl.zd = setTimeout(() => st.classList.add("settled"), 1600); if (loop || i < fr.length - 1) ctl.zt = setTimeout(() => auto((i + 1) % fr.length), fr[i].hold != null ? fr[i].hold * 1000 : hold); };
+      clearTimeout(ctl.zt); clearTimeout(ctl.zd);
       /* Draw each crop once into a 2x bitmap so the motion moves a plain image, not a heavy vector file */
-      const token = fill.tok = {};
+      const token = ctl.tok = {};
       st.classList.add("loading");
       Promise.all(fr.map(raster)).then(urls => {
-        if (fill.tok !== token) return;
+        if (ctl.tok !== token) return;
         urls.forEach((u, i) => { if (!u) return; const im = $(".swin img", pieces[i]); im.src = u; im.style.cssText = "width:100%;left:0;top:0"; });
         st.classList.remove("loading");
         auto(0);
       });
-      dots.forEach((d, k) => d.addEventListener("click", () => { cap.setAttribute("aria-live", "polite"); clearTimeout(fill.zt); if (loop) auto(k); else show(k); }));
+      dots.forEach((d, k) => d.addEventListener("click", () => { cap.setAttribute("aria-live", "polite"); clearTimeout(ctl.zt); if (loop) auto(k); else show(k); }));
     }
     if (p.stage && (p.stage.wall || p.stage.drift) && !reduce) {
       const pb = document.createElement("button"); pb.type = "button"; pb.className = "mpause";
@@ -237,6 +237,12 @@
       pb.addEventListener("click", () => { motionPaused = !motionPaused; set(); });
       m.append(pb); set();
     }
+  }
+
+  function fill(id) {
+    const p = byId(id); openId = id;
+    $("#p-meta").textContent = meta(p);
+    mount(p, $("#p-media"), fill);
     $("#p-title").textContent = p.title;
     $("#p-why").textContent = p.why;
 
@@ -383,32 +389,48 @@
   go(0); tick();
 })();
 
-/* cycling lists: advance every 7s while on screen; pause on hover or focus; click a line to open it */
+/* cycling lists: one open item at a time, with its project's stage on the right; advances once that stage has played, while on screen; pauses on hover or focus */
 (function () {
   const lists = [...document.querySelectorAll(".cyc")];
   if (!lists.length) return;
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, MS = 7000;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const byId = id => (window.PROJECTS || []).find(p => p.id === id);
+  /* how long each item stays open: long enough for its stage to play through */
+  const dur = id => { const st = (byId(id) || {}).stage; if (!st) return 7000; if (st.wall) return 11000;
+    const hold = st.hold || 5, fr = st.frames || [];
+    return Math.max(7000, Math.round((fr.slice(0, -1).reduce((a, f) => a + (f.hold != null ? f.hold : hold), 0) + 3.5) * 1000)); };
   lists.forEach(ul => {
-    const items = [...ul.children];
-    let i = 0, t = null, seen = false, held = false;
+    const items = [...ul.children], ctl = {};
+    let i = 0, t = null, seen = false, held = false, shown = -1;
+    const mountAt = k => { if (!seen || shown === k) return;
+      const prev = shown; shown = k;
+      const el = items[k].querySelector(".cy-media"); if (el && window.__mountStage) window.__mountStage(el.dataset.id, el.firstElementChild, ctl);
+      if (prev >= 0) { const old = items[prev].querySelector(".cy-media > .p-media"); setTimeout(() => { if (shown !== prev && old) { old.innerHTML = ""; old.className = "p-media"; } }, 900); } };
     const set = n => {
       i = (n + items.length) % items.length;
       items.forEach((li, k) => { const on = k === i; li.classList.toggle("on", on); li.querySelector(".cy-h").setAttribute("aria-expanded", on);
         li.querySelectorAll(".cy-go").forEach(b => b.tabIndex = on ? 0 : -1); });
-      ul.style.setProperty("--cy-ms", MS + "ms");
+      const ms = dur(items[i].querySelector(".cy-media").dataset.id);
+      items[i].style.setProperty("--cy-ms", ms + "ms");
       const bar = items[i].querySelector(".cy-bar"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+      mountAt(i);
+      return ms;
     };
+    let ms = 7000;
     const run = () => { clearTimeout(t); const go = !still && seen && !held && !document.hidden;
-      ul.classList.toggle("paused", !go); if (go) t = setTimeout(() => { set(i + 1); run(); }, MS); };
-    items.forEach((li, k) => li.querySelector(".cy-h").addEventListener("click", () => { set(k); run(); }));
+      ul.classList.toggle("paused", !go); if (go) t = setTimeout(() => { ms = set(i + 1); run(); }, ms); };
+    items.forEach((li, k) => {
+      li.querySelector(".cy-h").addEventListener("click", () => { ms = set(k); run(); });
+      const media = li.querySelector(".cy-media");
+      media.addEventListener("click", e => { if (e.target.closest(".steps, .mpause")) return; li.querySelector(".cy-go").click(); });
+    });
     ul.addEventListener("pointerenter", () => { held = true; run(); });
-    ul.addEventListener("pointerleave", () => { held = false; set(i); run(); });
+    ul.addEventListener("pointerleave", () => { held = false; run(); });
     ul.addEventListener("focusin", () => { held = true; run(); });
     ul.addEventListener("focusout", e => { if (!ul.contains(e.relatedTarget)) { held = false; run(); } });
-    new IntersectionObserver(es => { seen = es[0].isIntersecting; run(); }, { threshold: .35 }).observe(ul);
+    new IntersectionObserver(es => { const was = seen; seen = es[0].isIntersecting; if (seen && !was) { mountAt(i); } run(); }, { threshold: .3 }).observe(ul);
     document.addEventListener("visibilitychange", run);
     if (still) ul.classList.add("still");
-    set(0); run();
+    ms = set(0); run();
   });
 })();
-
