@@ -1569,3 +1569,16 @@ body.gallery .work .cap .d .dt { font-size: clamp(.94rem, 1vw, .97rem); line-hei
   body .work .cap .go { opacity: 0; transform: translateY(3px); transition: opacity .25s ease, transform .25s ease; }
   body .work button:hover .cap .go, body .work button:focus-visible .cap .go { opacity: 1; transform: none; }
 }
+
+/* project rows: company logo above the bold line; no year or company text */
+body .work .cap .cl { display: flex; align-items: center; height: 1.5rem; margin-bottom: .55rem; }
+body .work .cap .cl .co-logo { height: 1.3rem; }
+body .work .cap .cl .co-logo[data-co="Yahoo"] { height: .95rem; }
+body .work .cap .cl .co-logo[data-co="OpenTable"] { height: 1.05rem; }
+body .work .cap .m { display: none; }
+body.text-only .work .cap .cl { margin-bottom: .45rem; }
+body.gallery .work .cap .m, body.text-only .work .cap .m { display: none; }
+body .work .cap .cl { height: 1.8rem; }
+body .work .cap .cl .co-logo[data-co="Yahoo"] { height: 1.1rem; }
+body .work .cap .cl .co-logo[data-co="Hinge Health"] { height: 1.75rem; }
+body .work .cap .cl .co-logo[data-co="OpenTable"] { height: 1.25rem; }
