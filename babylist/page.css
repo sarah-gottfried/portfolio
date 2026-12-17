@@ -1425,3 +1425,18 @@ strong del.rv-old + ins.rv-new { display: inline; margin: 0 0 0 .35rem; padding:
 .cy-media { display: block; margin: .1rem 0 1.6rem; cursor: pointer; }
 .cy-media > .p-media { aspect-ratio: auto; background: none; overflow: visible; }
 .cy-media > .p-media:not(.staged) { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 18px; background: #0c0c0c; }
+/* cycling sections, v2: list on the left (dividers only that wide), one fixed stage box on the right; no progress line */
+.cyc-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.cyc-wrap .cyc { margin: 0; }
+.cy-bar { display: none; }
+.cy-in { display: block; }
+.cy-t { padding-bottom: 1.4rem; }
+.cy-stage { position: sticky; top: 6rem; cursor: pointer; transition: opacity .32s var(--glide, ease); }
+.cy-stage.swap { opacity: 0; }
+.cy-stage > .p-media { aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden; border-radius: 18px; background: #f4f3f0; }
+.cy-stage > .p-media .stage { width: 100%; }
+.cy-stage > .p-media > img { object-fit: cover; }
+@media (max-width: 860px) {
+  .cyc-wrap { grid-template-columns: 1fr; gap: 1.25rem; }
+  .cy-stage { position: static; order: -1; }
+}

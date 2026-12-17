@@ -92,15 +92,14 @@
       : "";
     /* cycling list: only the bold lines show; one at a time opens with its text and image, then moves to the next */
     const cyc = () => `<div class="split cyc-wrap"><ul class="cyc" data-sec="${s.id}">${s.work.map(byId).map((p, i) => {
-      const nm = (s.names || {})[p.id] || p.name || p.title, src = p.thumb || size(p.img, 900);
-      return `<li${i === 0 ? ' class="on"' : ""}>
-        <button type="button" class="cy-h" id="cy-${s.id}-${i}-h" aria-expanded="${i === 0}" aria-controls="cy-${s.id}-${i}"><span class="cy-n">${esc(nm)}</span><span class="cy-bar" aria-hidden="true"></span></button>
+      const nm = (s.names || {})[p.id] || p.name || p.title;
+      return `<li data-id="${p.id}"${i === 0 ? ' class="on"' : ""}>
+        <button type="button" class="cy-h" id="cy-${s.id}-${i}-h" aria-expanded="${i === 0}" aria-controls="cy-${s.id}-${i}"><span class="cy-n">${esc(nm)}</span></button>
         <div class="cy-b" id="cy-${s.id}-${i}" role="region" aria-labelledby="cy-${s.id}-${i}-h"><div class="cy-in">
           <div class="cy-t"><p class="cy-d">${esc(p.why)}</p><p class="cy-m">${esc(meta(p))}</p>
             <button type="button" class="cy-go" data-open="${p.id}" aria-haspopup="dialog">See the work <span aria-hidden="true">→</span></button></div>
-          <div class="cy-media" data-id="${p.id}"><div class="p-media"></div></div>
         </div></div>
-      </li>`; }).join("")}</ul></div>`;
+      </li>`; }).join("")}</ul><div class="cy-stage"><div class="p-media"></div></div></div>`;
     const body = s.work && CYCLE ? cyc()
       : s.work
       ? `<div class="split">${stack}<ul class="work">${s.work.map(byId).map((p, i, all) => `
@@ -389,48 +388,42 @@
   go(0); tick();
 })();
 
-/* cycling lists: one open item at a time, with its project's stage on the right; advances once that stage has played, while on screen; pauses on hover or focus */
+/* cycling lists: bold lines on the left, one fixed stage box on the right showing the open item's project; advances once that stage has played, while on screen; pauses on hover or focus */
 (function () {
   const lists = [...document.querySelectorAll(".cyc")];
   if (!lists.length) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const byId = id => (window.PROJECTS || []).find(p => p.id === id);
-  /* how long each item stays open: long enough for its stage to play through */
   const dur = id => { const st = (byId(id) || {}).stage; if (!st) return 7000; if (st.wall) return 11000;
     const hold = st.hold || 5, fr = st.frames || [];
     return Math.max(7000, Math.round((fr.slice(0, -1).reduce((a, f) => a + (f.hold != null ? f.hold : hold), 0) + 3.5) * 1000)); };
   lists.forEach(ul => {
-    const items = [...ul.children], ctl = {};
-    let i = 0, t = null, seen = false, held = false, shown = -1;
-    const mountAt = k => { if (!seen || shown === k) return;
-      const prev = shown; shown = k;
-      const el = items[k].querySelector(".cy-media"); if (el && window.__mountStage) window.__mountStage(el.dataset.id, el.firstElementChild, ctl);
-      if (prev >= 0) { const old = items[prev].querySelector(".cy-media > .p-media"); setTimeout(() => { if (shown !== prev && old) { old.innerHTML = ""; old.className = "p-media"; } }, 900); } };
+    const items = [...ul.children], ctl = {}, box = ul.parentElement.querySelector(".cy-stage"), slot = box.querySelector(".p-media");
+    let i = 0, t = null, seen = false, held = false, shown = null, swap = null;
+    const mountAt = k => { const id = items[k].dataset.id; if (!seen || shown === id) return;
+      const first = shown === null; shown = id; clearTimeout(swap);
+      const put = () => { if (shown !== id) return; slot.className = "p-media"; window.__mountStage && window.__mountStage(id, slot, ctl); box.classList.remove("swap"); };
+      if (first) put(); else { box.classList.add("swap"); swap = setTimeout(put, 320); } };
     const set = n => {
       i = (n + items.length) % items.length;
       items.forEach((li, k) => { const on = k === i; li.classList.toggle("on", on); li.querySelector(".cy-h").setAttribute("aria-expanded", on);
         li.querySelectorAll(".cy-go").forEach(b => b.tabIndex = on ? 0 : -1); });
-      const ms = dur(items[i].querySelector(".cy-media").dataset.id);
-      items[i].style.setProperty("--cy-ms", ms + "ms");
-      const bar = items[i].querySelector(".cy-bar"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+      box.setAttribute("aria-label", "Work from: " + items[i].querySelector(".cy-n").textContent);
       mountAt(i);
-      return ms;
+      return dur(items[i].dataset.id);
     };
     let ms = 7000;
     const run = () => { clearTimeout(t); const go = !still && seen && !held && !document.hidden;
-      ul.classList.toggle("paused", !go); if (go) t = setTimeout(() => { ms = set(i + 1); run(); }, ms); };
-    items.forEach((li, k) => {
-      li.querySelector(".cy-h").addEventListener("click", () => { ms = set(k); run(); });
-      const media = li.querySelector(".cy-media");
-      media.addEventListener("click", e => { if (e.target.closest(".steps, .mpause")) return; li.querySelector(".cy-go").click(); });
-    });
-    ul.addEventListener("pointerenter", () => { held = true; run(); });
-    ul.addEventListener("pointerleave", () => { held = false; run(); });
-    ul.addEventListener("focusin", () => { held = true; run(); });
-    ul.addEventListener("focusout", e => { if (!ul.contains(e.relatedTarget)) { held = false; run(); } });
-    new IntersectionObserver(es => { const was = seen; seen = es[0].isIntersecting; if (seen && !was) { mountAt(i); } run(); }, { threshold: .3 }).observe(ul);
+      if (go) t = setTimeout(() => { ms = set(i + 1); run(); }, ms); };
+    items.forEach((li, k) => li.querySelector(".cy-h").addEventListener("click", () => { ms = set(k); run(); }));
+    box.addEventListener("click", e => { if (e.target.closest(".steps, .mpause")) return; items[i].querySelector(".cy-go").click(); });
+    const wrap = ul.parentElement;
+    wrap.addEventListener("pointerenter", () => { held = true; run(); });
+    wrap.addEventListener("pointerleave", () => { held = false; run(); });
+    wrap.addEventListener("focusin", () => { held = true; run(); });
+    wrap.addEventListener("focusout", e => { if (!wrap.contains(e.relatedTarget)) { held = false; run(); } });
+    new IntersectionObserver(es => { const was = seen; seen = es[0].isIntersecting; if (seen && !was) mountAt(i); run(); }, { threshold: .3 }).observe(wrap);
     document.addEventListener("visibilitychange", run);
-    if (still) ul.classList.add("still");
     ms = set(0); run();
   });
 })();
