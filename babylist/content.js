@@ -71,7 +71,7 @@ window.PROJECTS = [
     why: "Stepped in as acting PM on a top Yahoo Search priority, and we launched seven features in a month.",
     img: "img/yahoo-super-top.webp", fit: "screen", thumb: "img/yahoo-st-finance.webp",
     alt: "A full-width Yahoo Search section for a trending news topic: why it’s trending, what five sources are saying, coverage from the left, center and right, top stories and related topics, above the regular results",
-    stage: { wall: [[0, 2], [1, 4], [3, 5]], wallAr: 2000 / 1120, hold: 0.55, frames: [
+    stage: { bg: ["#26145e", "#8e4fe8", "#5a6ee0", "#f2a8cc"], wall: [[0, 2], [1, 4], [3, 5]], wallAr: 2000 / 1120, hold: 0.55, frames: [
       { img: "img/yahoo-st-finance.webp", bare: true, size: [2000, 1575], crop: [0, 0, 1, 1], front: [0.3700, 0.2899, 0.8424], past: [0.3700, 0.2899, 0.8424, 0],
         tag: "Finance", label: "Launched: finance", alt: "Launched finance answer for a Tesla stock search: price chart, key stats, earnings, related stocks and news, above analyst views and quarterly financials" },
       { img: "img/yahoo-st-sports.webp", bare: true, size: [2000, 1292], crop: [0, 0, 1, 1], front: [0.4200, 0.2782, 0.7674], past: [0.4200, 0.2782, 0.7674, 0],
@@ -182,7 +182,7 @@ window.PROJECTS = [
   /* ---------------- Hinge Health ---------------- */
   { id: "ho", name: "Onboarding", featured: true, tags: ["discover", "lead"], color: "cream",
     company: "Hinge Health", year: "2019–2020", cover: "onboarding",
-    img: "img/hinge-onb-signup.webp", stage: { wall: [], wallClass: "paperwall collage solo",
+    img: "img/hinge-onb-signup.webp", stage: { bg: ["#0e3a2c", "#2f9e6e", "#86c9a6", "#ecc995"], wall: [], wallClass: "paperwall collage solo",
       /* [frame, left, top, width] in fractions of the stage: the blueprint wide, then the sign-up and the coach screen arrive on top of it */
       collage: [[0, 0.04, 0.05, 0.92], [1, 0.13, 0.33, 0.46], [2, 0.64, 0.33, 0.23]], frames: [
       { img: "img/hinge-blueprint.webp", cls: "bp", size: [2140, 1403], ar: 2.294, label: "Hinge Health’s first service blueprint",
@@ -278,7 +278,7 @@ window.PROJECTS = [
     title: "Starting Hinge Health’s UX research practice",
     why: "Built Hinge Health’s research practice from the ground up, so teams could talk to members and stay HIPAA compliant.",
     img: "img/hinge-uxr-handbook.webp", alt: "The first page of the Hinge Health User Research Handbook",
-    stage: { short: true, fan: true, frames: [
+    stage: { bg: ["#14301f", "#4d8f5c", "#a9c9a0", "#e8d9b5"], short: true, fan: true, frames: [
       { img: "img/hinge-uxr-handbook.webp", flat: true, paper: true, notag: true, size: [900, 1117], crop: [0, 0, 1, 1], front: [0.53, 0.38, 0.85], past: [0.53, 0.38, 0.85, 0],
         label: "The research handbook, written around HIPAA and PHI", alt: "First page of the Hinge Health User Research Handbook: how to recruit and hold interviews with Hinge Health members and with people recruited through UserInterviews.com, a highlighted yellow note that special care is needed so no questions lead to storing PHI on that platform, and a table of contents covering research plans, surveys, recruiting members and non-members, and mandatory consent forms and screener approval" },
     ] },
@@ -316,7 +316,7 @@ window.PROJECTS = [
     badges: ["Vision"],
     title: "A vision for AI-powered personalization",
     why: "Created AI guidelines and a vision for how Hinge Health personalizes the member experience; the ideas went straight onto the roadmap.",
-    stage: { hold: 0.75, drift: true, frames: [
+    stage: { bg: ["#123a26", "#3fa465", "#a7d36b", "#f3d38a"], hold: 0.75, drift: true, frames: [
       { img: "img/hinge-ai-home.webp", mframe: true, notag: true, size: [398, 852], crop: [0.0101, 0.0023, 0.9799, 0.9906], front: [0.5, 0.375, 1.12], past: [0.5, 0.375, 1.12, 0],
         tag: "A home built around you", label: "A home screen built around each member’s goals and interests", alt: "Concept home screen: “Morning, Rowan,” a weather-based suggestion to walk outside, Rowan’s program for shoulder and back, and “For you” stretches chosen because of an interest in tennis" },
       { img: "img/hinge-ai-plan.webp", flat: true, notag: true, size: [383, 414], crop: [0.0104, 0.0048, 0.9791, 0.9807], front: [0.2, 0.26, 0.544], past: [0.2, 0.26, 0.544, 0],
@@ -345,7 +345,7 @@ window.PROJECTS = [
     title: "Vision: 3-year vision for the daily member experience",
     why: "Led design across 5 squads to keep Hinge Health’s daily exercise experience consistent, and set where it goes next.",
     img: "img/hinge-vision-01.webp", alt: "Storyboard scenes from the 3-year vision: people fitting exercise, coaching and goals into daily life",
-    stage: { wall: [[8, 0, 4, 9], [1, 5, 10, 2], [6, 3, 7, 11]], wallAr: 2000 / 1125, wallClass: "scenewall", frames: [
+    stage: { bg: ["#0b3236", "#2c8f7a", "#3f86c9", "#bfe0c4"], wall: [[8, 0, 4, 9], [1, 5, 10, 2], [6, 3, 7, 11]], wallAr: 2000 / 1125, wallClass: "scenewall", frames: [
       { img: "img/hinge-vision-01.webp", size: [1100, 619], alt: "A virtual assistant offers to check whether her shoes support fallen arches, next to a physical therapist she can book" },
       { img: "img/hinge-vision-02.webp", size: [1100, 619], alt: "A range-of-motion arc shows her target for a hip flexor stretch" },
       { img: "img/hinge-vision-03.webp", size: [1100, 619], alt: "A slider from stretching to strength picks a quad, cross arm and hamstring stretch" },
@@ -393,7 +393,7 @@ window.PROJECTS = [
     badges: ["Beta"],
     title: "Your phone as a form coach: I designed the MVP, then handed it off",
     why: "Set the strategy and designed the MVP for new technology at Hinge Health, then helped hire the designer who took it over.",
-    stage: { wall: [[2, 6, 0], [5, 1, 4], [0, 3, 2], [4, 7, 5]], wallAr: 0.4621, wallW: 96, wallOff: [-30, -6, -22, -2], wallClass: "phonewall", frames: [
+    stage: { bg: ["#0c3530", "#2a9d7c", "#4fb3c4", "#cfe7a8"], wall: [[2, 6, 0], [5, 1, 4], [0, 3, 2], [4, 7, 5]], wallAr: 0.4621, wallW: 96, wallOff: [-30, -6, -22, -2], wallClass: "phonewall", frames: [
       { img: "img/hinge-cv-floor.webp", size: [924, 2000], crop: [0, 0, 1, 1], alt: "Setup: place your phone on the floor, 5 to 7 feet away" },
       { img: "img/hinge-fc-14-turn-sideways.webp", size: [414, 896], crop: [0, 0, 1, 1], alt: "“Turn sideways”: the camera tracks the member’s joints in red while they face the phone" },
       { img: "img/hinge-fc-15-sideways-complete.webp", size: [414, 896], crop: [0, 0, 1, 1], alt: "A green checkmark once the member has turned sideways, with joints now tracked in green" },
@@ -439,7 +439,7 @@ window.PROJECTS = [
     badges: ["Shipped"],
     title: "Tickets for restaurant special events",
     why: "Built OpenTable’s first prepaid event tickets with a consumer-side designer; the beta sold 563 tickets across 31 events for $65K.",
-    img: "img/opentable-tickets-tablet.webp", stage: { hold: 0.35, gentle: true, frames: [
+    img: "img/opentable-tickets-tablet.webp", stage: { bg: ["#561015", "#da3743", "#f08a5d", "#f7c9a3"], hold: 0.35, gentle: true, frames: [
       { img: "img/opentable-tickets-tablet.webp", bare: true, shine: true, notag: true, size: [2000, 1410], crop: [0, 0, 1, 1], front: [0.4, 0.42, 0.86], past: [0.4, 0.42, 0.86, 0],
         tag: "Restaurant tablet", label: "Restaurant hosts selling event tickets on the tablet", alt: "Restaurant tablet, Add Payment Method step: Mother’s Day Brunch tickets, 2 at $75 for $150, a ticket-cost-waived toggle, credit card fields, and a note that the guest’s card is charged immediately" },
       { img: "img/opentable-tickets-phone.webp", bare: true, shine: true, notag: true, size: [982, 2000], crop: [0, 0, 1, 1], front: [0.845, 0.486, 0.66], past: [0.845, 0.486, 0.66, 0],
