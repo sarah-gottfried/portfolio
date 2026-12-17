@@ -422,7 +422,7 @@
     wrap.addEventListener("pointerleave", () => { held = false; run(); });
     wrap.addEventListener("focusin", () => { held = true; run(); });
     wrap.addEventListener("focusout", e => { if (!wrap.contains(e.relatedTarget)) { held = false; run(); } });
-    new IntersectionObserver(es => { const was = seen; seen = es[0].isIntersecting; if (seen && !was) mountAt(i); run(); }, { threshold: .3 }).observe(wrap);
+    new IntersectionObserver(es => { const was = seen; seen = es[0].isIntersecting; if (seen && !was) mountAt(i); run(); }, { rootMargin: "-35% 0px -35% 0px", threshold: 0 }).observe(wrap); /* "on screen" = the section reaches the middle band of the window */
     document.addEventListener("visibilitychange", run);
     ms = set(0); run();
   });

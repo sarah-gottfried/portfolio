@@ -1440,3 +1440,6 @@ strong del.rv-old + ins.rv-new { display: inline; margin: 0 0 0 .35rem; padding:
   .cyc-wrap { grid-template-columns: 1fr; gap: 1.25rem; }
   .cy-stage { position: static; order: -1; }
 }
+/* no divider lines in the cycling lists */
+.cyc, .cyc > li { border: 0; }
+.cy-h { padding: .85rem 0; }
