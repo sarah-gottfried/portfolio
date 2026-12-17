@@ -1544,3 +1544,16 @@ body #people > .sub { font-weight: 700; letter-spacing: -.005em; color: var(--in
 .stage.tinted .steps button { background: rgba(255,255,255,.4); }
 .stage.tinted .steps button[aria-current="step"] { background: #fff; }
 .stage.tinted .steps button:focus-visible { outline-color: #fff; }
+
+/* =========================================================
+   Three across, with the panels' colored backgrounds
+   ========================================================= */
+.gallery .shot.tinted { background: var(--c1); isolation: isolate; }
+.gallery .shot.tinted > .dbg { z-index: -1; }
+.gallery .shot.tinted > .dbg i { filter: blur(clamp(24px, 3vw, 48px)); }
+.gallery .shot.tinted::after { display: none; }
+.gallery .shot.tinted img { position: relative; z-index: 1; }
+/* smaller text for three columns */
+body.gallery .work .cap .d { font-size: clamp(1rem, 1.12vw, 1.0625rem); line-height: 1.5; max-width: none; }
+body.gallery .work .cap .d strong { display: inline; font-weight: 700; }
+body.gallery .work .cap .m { display: block; font-size: .85rem; margin-top: .45rem; }
