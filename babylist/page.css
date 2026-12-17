@@ -1563,3 +1563,9 @@ body.text-only .work .cap .d strong { font-size: clamp(1.15rem, 1.45vw, 1.3rem);
 body.text-only .work .cap .d .dt { font-size: clamp(1rem, 1.15vw, 1.0625rem); line-height: 1.55; }
 body.gallery .work .cap .d strong { font-size: clamp(1.05rem, 1.25vw, 1.15rem); line-height: 1.35; }
 body.gallery .work .cap .d .dt { font-size: clamp(.94rem, 1vw, .97rem); line-height: 1.55; }
+
+/* "See the work" appears on hover or keyboard focus (always shown on touch screens, which can't hover) */
+@media (hover: hover) {
+  body .work .cap .go { opacity: 0; transform: translateY(3px); transition: opacity .25s ease, transform .25s ease; }
+  body .work button:hover .cap .go, body .work button:focus-visible .cap .go { opacity: 1; transform: none; }
+}
