@@ -44,7 +44,7 @@ window.PROJECTS = [
     company: "Yahoo", year: "2025", cover: "+73%",
     badges: ["Shipped"],
     title: "Trending searches: a vision, a first step, and 73% more clicks on the module",
-    why: "I redesigned Yahoo’s trending searches as the first step of a larger vision for trending news, and clicks on the module rose 73%.",
+    why: "Redesigned Yahoo’s trending searches as step one of a larger vision; clicks rose 73%.",
     img: "img/yahoo-trending-page.webp", stage: { hold: 0.45, frames: [
       { img: "img/yahoo-trending-vision.webp", chrome: true, fade: [0, 0, 0, 0], size: [1200, 806], crop: [0, 0, 1, 1], hold: 0.5, front: [0.4, 0.37, 0.84], past: [0.4, 0.37, 0.84, 0], tag: "The vision", label: "The vision: a full-width answer to why a topic is trending",
         alt: "Vision concept for a Justin Trudeau search: why it’s trending, what five sources are saying, and coverage from the left, center and right, above top stories" },
@@ -68,7 +68,7 @@ window.PROJECTS = [
     company: "Yahoo", year: "2026", cover: "7 in a month",
     badges: ["Shipped"],
     title: "Seven new search features launched in one month, as acting PM",
-    why: "One of Yahoo Search’s top priorities for 2026 had no product manager. I stepped in to fill the role and helped define the metrics. Together with engineering and design (and Claude), we launched seven features in a month.",
+    why: "Stepped in as acting PM on a top Yahoo Search priority, and we launched seven features in a month.",
     img: "img/yahoo-super-top.webp", fit: "screen", thumb: "img/yahoo-st-finance.webp",
     alt: "A full-width Yahoo Search section for a trending news topic: why it’s trending, what five sources are saying, coverage from the left, center and right, top stories and related topics, above the regular results",
     stage: { wall: [[0, 2], [1, 4], [3, 5]], wallAr: 2000 / 1120, hold: 0.55, frames: [
@@ -195,7 +195,7 @@ window.PROJECTS = [
     thumb: "img/onb-signup-tile.webp",
     badges: ["Shipped"],
     title: "Asked to fix coaching. The real problem was onboarding.",
-    why: "My new squad at Hinge Health was asked to improve the member–coach relationship. Our research showed the real problem started earlier: members didn’t understand what they’d signed up for. The PM and I convinced leadership to refocus our roadmap on onboarding.",
+    why: "Hinge Health asked us to fix coaching; our research showed the real problem was onboarding, and the PM and I got the roadmap refocused.",
     glance: { role: "Lead designer, new squad", platform: "Web sign-up, iOS and Android", when: "2019–2020" },
     story: {
       problem: "My first project at Hinge Health, a virtual physical therapy company that started by treating chronic pain with exercises and health coaching to build lasting habits. Coaches were central to the experience, and the head of product asked our squad to improve the member–coach relationship.",
@@ -276,7 +276,7 @@ window.PROJECTS = [
     company: "Hinge Health", year: "2020",
     badges: ["Launched"],
     title: "Starting Hinge Health’s UX research practice",
-    why: "Hinge Health had no research team when I joined. I built its research practice from the ground up, working for months with security and legal so PMs, designers and engineers could talk to members and stay HIPAA compliant.",
+    why: "Built Hinge Health’s research practice from the ground up, so teams could talk to members and stay HIPAA compliant.",
     img: "img/hinge-uxr-handbook.webp", alt: "The first page of the Hinge Health User Research Handbook",
     stage: { short: true, fan: true, frames: [
       { img: "img/hinge-uxr-handbook.webp", flat: true, paper: true, notag: true, size: [900, 1117], crop: [0, 0, 1, 1], front: [0.53, 0.38, 0.85], past: [0.53, 0.38, 0.85, 0],
@@ -315,7 +315,7 @@ window.PROJECTS = [
     company: "Hinge Health", year: "2024",
     badges: ["Vision"],
     title: "A vision for AI-powered personalization",
-    why: "Hinge Health’s personalization team asked me to help craft a vision for bringing AI into the member experience. With a growing designer, we created and user-tested AI guidelines and concepts. The ideas went straight onto their roadmap, and teams across the company still use the guidelines.",
+    why: "Created AI guidelines and a vision for Hinge Health’s personalization team; the ideas went onto their roadmap, and teams still use the guidelines.",
     stage: { hold: 0.75, drift: true, frames: [
       { img: "img/hinge-ai-home.webp", mframe: true, notag: true, size: [398, 852], crop: [0.0101, 0.0023, 0.9799, 0.9906], front: [0.5, 0.375, 1.12], past: [0.5, 0.375, 1.12, 0],
         tag: "A home built around you", label: "A home screen built around each member’s goals and interests", alt: "Concept home screen: “Morning, Rowan,” a weather-based suggestion to walk outside, Rowan’s program for shoulder and back, and “For you” stretches chosen because of an interest in tennis" },
@@ -343,7 +343,7 @@ window.PROJECTS = [
     company: "Hinge Health", year: "2023–2024",
     badges: [],
     title: "Vision: 3-year vision for the daily member experience",
-    why: "As lead designer across 5 squads and their designers, I kept Hinge Health’s daily exercise experience consistent, from its language to a shared visual style, and set where it goes next.",
+    why: "Led design across 5 squads to keep Hinge Health’s daily exercise experience consistent, and set where it goes next.",
     img: "img/hinge-vision-01.webp", alt: "Storyboard scenes from the 3-year vision: people fitting exercise, coaching and goals into daily life",
     stage: { wall: [[8, 0, 4, 9], [1, 5, 10, 2], [6, 3, 7, 11]], wallAr: 2000 / 1125, wallClass: "scenewall", frames: [
       { img: "img/hinge-vision-01.webp", size: [1100, 619], alt: "A virtual assistant offers to check whether her shoes support fallen arches, next to a physical therapist she can book" },
@@ -392,7 +392,7 @@ window.PROJECTS = [
     company: "Hinge Health", year: "2021–2022",
     badges: ["Beta"],
     title: "Your phone as a form coach: I designed the MVP, then handed it off",
-    why: "Hinge Health wanted to launch a new experience using computer vision. The PM and I set the strategy, and I concept-tested it, designed the MVP, then helped hire the designer who took over the squad.",
+    why: "Set the strategy and designed the MVP for a new computer-vision experience at Hinge Health, then helped hire the designer who took it over.",
     stage: { wall: [[2, 6, 0], [5, 1, 4], [0, 3, 2], [4, 7, 5]], wallAr: 0.4621, wallW: 96, wallOff: [-30, -6, -22, -2], wallClass: "phonewall", frames: [
       { img: "img/hinge-cv-floor.webp", size: [924, 2000], crop: [0, 0, 1, 1], alt: "Setup: place your phone on the floor, 5 to 7 feet away" },
       { img: "img/hinge-fc-14-turn-sideways.webp", size: [414, 896], crop: [0, 0, 1, 1], alt: "“Turn sideways”: the camera tracks the member’s joints in red while they face the phone" },
@@ -438,7 +438,7 @@ window.PROJECTS = [
     company: "OpenTable", year: "2017",
     badges: ["Shipped"],
     title: "Tickets for restaurant special events",
-    why: "OpenTable had always been free for diners, and ticketed events were the first time they’d prepay for a table. Together with a consumer-side designer, we built the first beta, which sold 563 tickets across 31 events and brought in $65K.",
+    why: "Built OpenTable’s first prepaid event tickets with a consumer-side designer; the beta sold 563 tickets across 31 events for $65K.",
     img: "img/opentable-tickets-tablet.webp", stage: { hold: 0.35, gentle: true, frames: [
       { img: "img/opentable-tickets-tablet.webp", bare: true, shine: true, notag: true, size: [2000, 1410], crop: [0, 0, 1, 1], front: [0.4, 0.42, 0.86], past: [0.4, 0.42, 0.86, 0],
         tag: "Restaurant tablet", label: "Restaurant hosts selling event tickets on the tablet", alt: "Restaurant tablet, Add Payment Method step: Mother’s Day Brunch tickets, 2 at $75 for $150, a ticket-cost-waived toggle, credit card fields, and a note that the guest’s card is charged immediately" },
