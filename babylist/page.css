@@ -1634,3 +1634,5 @@ body.gallery .work button:hover .shot, body.gallery .work button:focus-visible .
   body.gallery .work button:hover .shot, body.gallery .work button:focus-visible .shot { transform: none; }
   body .work button:hover .cap .go { transform: none; }
 }
+body .work .cap .d strong { margin-bottom: .95rem; }
+body.gallery .work .cap .d strong, body.text-only .work .cap .d strong { display: block; margin-bottom: .95rem; }
