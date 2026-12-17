@@ -3,6 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const V2 = true; /* the page ships as V2 only */
+  const CYCLE = true; /* sections show only bold lines and cycle through one open item; false = the full list (tag babylist-full-v2) */
   const P = window.PROJECTS, S = V2 ? window.SECTIONS_V2 : window.SECTIONS;
   if (V2 && window.HERO_V2) { $(".hero .lede").textContent = window.HERO_V2.lede; $(".hero .note").textContent = window.HERO_V2.note; $(".hero .note").hidden = !window.HERO_V2.note;
     /* V2: bigger logos, and only the four companies plus Carnegie Mellon */
@@ -88,7 +89,19 @@
       ? `<div class="stack n${s.work.length}" aria-hidden="true">${s.work.map(byId).map((p, i) =>
           `<span class="tile t${i}${p.thumb || p.img ? "" : " blank"}" data-i="${i}" data-open="${p.id}" data-co="${(p.company || "").toLowerCase().replace(/[^a-z]+/g, "")}">${tile(p)}</span>`).join("")}</div>`
       : "";
-    const body = s.work
+    /* cycling list: only the bold lines show; one at a time opens with its text and image, then moves to the next */
+    const cyc = () => `<div class="split cyc-wrap"><ul class="cyc" data-sec="${s.id}">${s.work.map(byId).map((p, i) => {
+      const nm = (s.names || {})[p.id] || p.name || p.title, src = p.thumb || size(p.img, 900);
+      return `<li${i === 0 ? ' class="on"' : ""}>
+        <button type="button" class="cy-h" id="cy-${s.id}-${i}-h" aria-expanded="${i === 0}" aria-controls="cy-${s.id}-${i}"><span class="cy-n">${esc(nm)}</span><span class="cy-bar" aria-hidden="true"></span></button>
+        <div class="cy-b" id="cy-${s.id}-${i}" role="region" aria-labelledby="cy-${s.id}-${i}-h"><div class="cy-in">
+          <div class="cy-t"><p class="cy-d">${esc(p.why)}</p><p class="cy-m">${esc(meta(p))}</p>
+            <button type="button" class="cy-go" data-open="${p.id}" aria-haspopup="dialog">See the work <span aria-hidden="true">→</span></button></div>
+          ${src ? `<button type="button" class="cy-img" data-open="${p.id}" aria-haspopup="dialog" tabindex="-1" aria-hidden="true"><img src="${src}" alt="" loading="lazy" decoding="async"></button>` : ""}
+        </div></div>
+      </li>`; }).join("")}</ul></div>`;
+    const body = s.work && CYCLE ? cyc()
+      : s.work
       ? `<div class="split">${stack}<ul class="work">${s.work.map(byId).map((p, i, all) => `
           <li${i === 0 ? ' class="lead"' : ""}><button type="button" data-open="${p.id}" aria-haspopup="dialog">
             <span data-co="${(p.company || "").toLowerCase().replace(/[^a-z]+/g, "")}" class="shot${p.img ? "" : " blank"}${p.thumb ? " fit-crop" : p.fit ? " fit-" + p.fit : ""}">${p.thumb ? `<img src="${p.thumb}" alt="${esc(p.alt)}" loading="lazy" class="crop">` : media(p, 1000)}<span class="peek" aria-hidden="true">Open project</span></span>
@@ -369,3 +382,33 @@
   document.addEventListener("visibilitychange", tick);
   go(0); tick();
 })();
+
+/* cycling lists: advance every 7s while on screen; pause on hover or focus; click a line to open it */
+(function () {
+  const lists = [...document.querySelectorAll(".cyc")];
+  if (!lists.length) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, MS = 7000;
+  lists.forEach(ul => {
+    const items = [...ul.children];
+    let i = 0, t = null, seen = false, held = false;
+    const set = n => {
+      i = (n + items.length) % items.length;
+      items.forEach((li, k) => { const on = k === i; li.classList.toggle("on", on); li.querySelector(".cy-h").setAttribute("aria-expanded", on);
+        li.querySelectorAll(".cy-go").forEach(b => b.tabIndex = on ? 0 : -1); });
+      ul.style.setProperty("--cy-ms", MS + "ms");
+      const bar = items[i].querySelector(".cy-bar"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+    };
+    const run = () => { clearTimeout(t); const go = !still && seen && !held && !document.hidden;
+      ul.classList.toggle("paused", !go); if (go) t = setTimeout(() => { set(i + 1); run(); }, MS); };
+    items.forEach((li, k) => li.querySelector(".cy-h").addEventListener("click", () => { set(k); run(); }));
+    ul.addEventListener("pointerenter", () => { held = true; run(); });
+    ul.addEventListener("pointerleave", () => { held = false; set(i); run(); });
+    ul.addEventListener("focusin", () => { held = true; run(); });
+    ul.addEventListener("focusout", e => { if (!ul.contains(e.relatedTarget)) { held = false; run(); } });
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; run(); }, { threshold: .35 }).observe(ul);
+    document.addEventListener("visibilitychange", run);
+    if (still) ul.classList.add("still");
+    set(0); run();
+  });
+})();
+
