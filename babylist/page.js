@@ -183,6 +183,43 @@
         st.querySelectorAll("img[data-k]").forEach(im => { const u = urls[+im.dataset.k]; im.src = u || fr[+im.dataset.k].img; });
         requestAnimationFrame(() => requestAnimationFrame(() => st.classList.add("in")));
       });
+    } else if (p.stage && p.stage.deck) {
+      /* Deck: one rounded card per step on a soft blurred color field; the next card tilts up into place, the last tilts away */
+      const fr = p.stage.frames, pc = v => (v * 100).toFixed(3) + "%", bg = p.stage.bg || ["#2a2160", "#6b4fe0", "#3f8fd0", "#e9b48f"];
+      m.className = "p-media deckm";
+      m.innerHTML = `<div class="deck" role="group" aria-roledescription="slideshow" aria-label="${esc(p.title)}" style="--c1:${bg[0]};--c2:${bg[1]};--c3:${bg[2]};--c4:${bg[3]}">
+        <div class="dview">${fr.map((f, i) => {
+          const [x, y, w, h] = f.crop, ar = (w * f.size[0]) / (h * f.size[1]);
+          const wd = Math.min(f.chrome ? 80 : 84, (f.chrome ? 44 : 50) * ar);
+          return `<figure class="dcard" data-i="${i}" aria-hidden="${i ? "true" : "false"}">
+            <span class="dbg" aria-hidden="true"><i></i><i></i><i></i></span>
+            ${f.tag ? `<figcaption class="dtag">${esc(f.tag)}</figcaption>` : ""}
+            <span class="dpiece${f.chrome ? " chrome" : ""}" style="width:${wd.toFixed(2)}%">${f.chrome ? `<span class="dbar" aria-hidden="true"><i></i><i></i><i></i><b>${esc(f.url || "")}</b></span>` : ""}<span class="dwin" style="aspect-ratio:${ar.toFixed(4)}"><img src="${f.img}" alt="${esc(f.alt)}" decoding="async" style="width:${pc(1 / w)};left:${pc(-x / w)};top:${pc(-y / h)}"></span></span>
+          </figure>`; }).join("")}</div>
+        <div class="dpager">${fr.map((f, i) => `<button type="button" data-i="${i}" aria-label="${esc(f.label)}"></button>`).join("")}</div>
+      </div>`;
+      const st = $(".deck", m), cards = $$(".dcard", st), dots = $$(".dpager button", st);
+      let cur = 0;
+      const show = i => {
+        cur = i;
+        cards.forEach((c, k) => { c.classList.toggle("on", k === i); c.classList.toggle("past", k < i); c.classList.toggle("next", k > i); c.setAttribute("aria-hidden", k === i ? "false" : "true"); });
+        dots.forEach((d, k) => d.setAttribute("aria-current", k === i ? "step" : "false"));
+      };
+      const hold = (p.stage.deckHold || 4.2) * 1000;
+      const auto = i => { show(i); if (i < fr.length - 1 && !reduce) ctl.zt = setTimeout(() => auto(i + 1), hold); };
+      const go = i => { clearTimeout(ctl.zt); show(Math.max(0, Math.min(fr.length - 1, i))); };
+      dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
+      st.addEventListener("keydown", e => {
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); dots[cur].focus(); }
+        if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); dots[cur].focus(); }
+      });
+      show(0);
+      const token = ctl.tok = {};
+      Promise.all(fr.map(raster)).then(urls => {
+        if (ctl.tok !== token) return;
+        urls.forEach((u, i) => { if (!u) return; const im = $(".dwin img", cards[i]); im.src = u; im.style.cssText = "width:100%;left:0;top:0"; });
+        if (!reduce) ctl.zt = setTimeout(() => auto(1), hold);
+      });
     } else if (p.stage) {
       /* Cropped pieces of the work arrive one at a time and stack, each settling from a slight rotation */
       const fr = p.stage.frames, hold = (p.stage.hold || 5) * 1000, pc = v => (v * 100).toFixed(3) + "%";

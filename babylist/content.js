@@ -45,8 +45,8 @@ window.PROJECTS = [
     badges: ["Shipped"],
     title: "Trending searches: a vision, a first step, and 73% more clicks on the module",
     why: "Redesigned Yahoo’s trending searches as step one of a larger vision; clicks rose 73%.",
-    img: "img/yahoo-trending-page.webp", stage: { hold: 0.45, frames: [
-      { img: "img/yahoo-trending-vision.webp", chrome: true, fade: [0, 0, 0, 0], size: [1200, 806], crop: [0, 0, 1, 1], hold: 0.5, front: [0.4, 0.37, 0.84], past: [0.4, 0.37, 0.84, 0], tag: "The vision", label: "The vision: a full-width answer to why a topic is trending",
+    img: "img/yahoo-trending-page.webp", stage: { deck: true, bg: ["#241a5c", "#7a52e6", "#3c8fd6", "#f2b48c"], hold: 0.45, frames: [
+      { img: "img/yahoo-trending-vision.webp", chrome: true, url: "search.yahoo.com", fade: [0, 0, 0, 0], size: [1200, 806], crop: [0, 0, 1, 1], hold: 0.5, front: [0.4, 0.37, 0.84], past: [0.4, 0.37, 0.84, 0], tag: "The vision", label: "The vision: a full-width answer to why a topic is trending",
         alt: "Vision concept for a Justin Trudeau search: why it’s trending, what five sources are saying, and coverage from the left, center and right, above top stories" },
       { img: "img/yahoo-trending-page.webp", size: [1440, 1096], crop: [0.5715, 0.174, 0.306, 0.5915], hold: 0.7, front: [0.845, 0.29, 0.62], past: [0.845, 0.29, 0.62, 0], rows: [[0.5840, 0.2293, 0.2820, 0.0788], [0.5840, 0.3173, 0.2820, 0.0782], [0.5840, 0.4047, 0.2820, 0.0782], [0.5840, 0.4928, 0.2820, 0.0782], [0.5840, 0.5802, 0.2820, 0.0782], [0.5840, 0.6675, 0.2820, 0.0782]], tag: "Step 1 · Updated visuals", label: "Step 1, launched: updated visuals for the trending module",
         alt: "The launched “Today’s trending searches” module: six numbered topics, each with a photo, a headline and a one-line summary" },

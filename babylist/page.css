@@ -1458,3 +1458,72 @@ h1, h2, .claim, .lede, .label, .mini-h { text-wrap: balance; }
 p, li, dd, dt, .d, .sub, .pitch, .note, .p-why, figcaption { text-wrap: pretty; }
 /* "I grow designers": intro line bold like the row lead-ins above */
 body #people > .sub { font-weight: 700; letter-spacing: -.005em; color: var(--ink); }
+
+/* ---------- Deck: project images as rounded color cards (Trending searches first) ---------- */
+.p-media.deckm { aspect-ratio: auto; display: block; overflow: visible; background: none; box-shadow: none; }
+.deck { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(.9rem, 2vw, 1.6rem); align-items: center; }
+.dview { position: relative; aspect-ratio: 16 / 10; perspective: 1400px; perspective-origin: 50% 50%; }
+.dcard {
+  position: absolute; inset: 0; margin: 0; border-radius: clamp(14px, 1.8vw, 22px); overflow: hidden;
+  display: grid; place-items: center; isolation: isolate;
+  transform-origin: 50% 50%; backface-visibility: hidden;
+  transition: transform 1.05s cubic-bezier(.22, .9, .25, 1), opacity .8s ease, filter .8s ease;
+  box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 30px 60px -30px rgba(20, 14, 50, .45);
+}
+.dcard.on   { transform: none; opacity: 1; z-index: 2; }
+.dcard.next { transform: translateY(58%) rotateX(-38deg) scale(.9); opacity: 0; z-index: 1; pointer-events: none; }
+.dcard.past { transform: translateY(-52%) rotateX(34deg) scale(.9); opacity: 0; filter: blur(2px); z-index: 1; pointer-events: none; }
+
+/* the soft blurred color field: a dark base, three glowing blobs, and a little film grain */
+.dbg { position: absolute; inset: 0; z-index: -1; background: var(--c1); overflow: hidden; }
+.dbg i { position: absolute; border-radius: 50%; filter: blur(clamp(40px, 6vw, 90px)); opacity: .95; }
+.dbg i:nth-child(1) { width: 75%; height: 90%; left: -18%; top: -25%; background: var(--c2); }
+.dbg i:nth-child(2) { width: 70%; height: 85%; right: -20%; top: 10%; background: var(--c3); }
+.dbg i:nth-child(3) { width: 55%; height: 60%; left: 22%; bottom: -38%; background: var(--c4); opacity: .75; }
+.dbg::after { content: ""; position: absolute; inset: 0; opacity: .22; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* the work: a clean window or card, centered with room to breathe */
+.dpiece { position: relative; display: block; border-radius: 12px; overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 24px 50px -18px rgba(10, 8, 40, .55), 0 6px 14px -6px rgba(10, 8, 40, .3); }
+.dpiece.chrome { border-radius: 12px; }
+.dbar { display: flex; align-items: center; gap: 6px; height: clamp(22px, 2.6vw, 30px); padding: 0 12px; background: #fff; border-bottom: 1px solid #eceae6; }
+.dbar i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; flex: none; }
+.dbar i:nth-child(2) { background: #febc2e; } .dbar i:nth-child(3) { background: #28c840; }
+.dbar b { flex: 0 1 46%; margin: 0 auto; transform: translateX(-24px); height: 60%; border-radius: 6px; background: #f2f1ee;
+  font: 500 clamp(8px, .75vw, 11px)/1 var(--sans); color: #8a877f; display: grid; place-items: center; white-space: nowrap; overflow: hidden; }
+.dwin { position: relative; display: block; overflow: hidden; }
+.dwin img { position: absolute; max-width: none; height: auto; }
+
+/* step name, small and quiet in the corner */
+.dtag { position: absolute; top: clamp(12px, 1.6vw, 20px); left: clamp(12px, 1.6vw, 20px); z-index: 1; margin: 0;
+  padding: .38em .8em; border-radius: 999px; background: rgba(255,255,255,.18); color: #fff;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font: 600 clamp(.72rem, .9vw, .82rem)/1.2 var(--sans); letter-spacing: .01em; box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
+
+/* dot pager: one dot per step; the current one stretches into a pill */
+.dpager { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.dpager button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; background: #b9b6ae; cursor: pointer;
+  transition: height .45s cubic-bezier(.22, .9, .25, 1), background .3s; position: relative; }
+.dpager button::before { content: ""; position: absolute; inset: -8px -10px; }
+.dpager button:hover { background: #8d8a82; }
+.dpager button[aria-current="step"] { height: 30px; background: #141414; }
+.dpager button:focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .dview { aspect-ratio: 4 / 3.4; }
+  .deck { gap: .6rem; }
+  .dpager { gap: 8px; }
+  .dpager button { width: 8px; height: 8px; }
+  .dpager button[aria-current="step"] { height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dcard { transition: opacity .3s ease; }
+  .dcard.next, .dcard.past { transform: none; filter: none; }
+}
+/* deck fixes: keep cards inside their own area while they tilt; size the browser bar with the card */
+.dview { overflow: clip; overflow-clip-margin: 28px; container-type: inline-size; }
+.dbar { height: max(14px, 3.4cqw); gap: max(3px, .65cqw); padding: 0 max(6px, 1.3cqw); }
+.dbar i { width: max(5px, 1cqw); height: max(5px, 1cqw); }
+.dbar b { font-size: max(6px, 1.15cqw); transform: translateX(-2.4cqw); border-radius: max(3px, .6cqw); }
+.dpiece { border-radius: max(6px, 1.3cqw); }
