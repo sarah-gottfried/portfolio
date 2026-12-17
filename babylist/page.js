@@ -387,10 +387,11 @@
     document.body.classList.toggle("gallery", v === "images");
     document.body.classList.toggle("collage", v === "collage");
     btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
-    try { localStorage.setItem("view", v); } catch (e) {}
+    try { localStorage.setItem("layout", v); } catch (e) {}
   }
   btns.forEach(b => b.addEventListener("click", () => set(b.dataset.view)));
-  if (btns.length) set("text");
+  let saved = null; try { saved = localStorage.getItem("layout"); } catch (e) {}
+  if (btns.length) set(saved === "text" ? "text" : "images");
 })();
 
 /* Collage view: hovering a row (or its picture) brings that picture to the center of the group */

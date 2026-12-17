@@ -250,8 +250,7 @@ dialog.panel.in::backdrop { background: rgba(0,0,0,.4); }
    background in its company's colors, the screen floats in a
    frosted frame, and a serif title + "Company · Year" sit below.
    ========================================================= */
-body.gallery, .gallery .top { background-color: #f8f5ef; }
-.gallery .top { background: rgba(248,245,239,.9); }
+/* three-across layout keeps the site's white theme */
 .gallery .work { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 6vw, 4.5rem) clamp(1.25rem, 3vw, 2.5rem); }
 .gallery .work li.lead { grid-column: 1 / -1; }
 @media (max-width: 760px) { .gallery .work { grid-template-columns: 1fr; } }
@@ -295,7 +294,6 @@ body.gallery, .gallery .top { background-color: #f8f5ef; }
 .gallery .cap .d strong, .gallery .cap .m { display: none; }
 .gallery .cap .d { margin-top: .55rem; font: 400 1.1rem/1.5 var(--sans); color: var(--ink-2); max-width: 46rem; }
 .gallery .cap .go { margin-top: .8rem; }
-.gallery .view { background: #ece7dd; }
 
 /* placeholders for Sarah to fill in (yellow), and the gallery lead only spans when the count is odd */
 .cap .fill { display: block; margin-top: .45rem; font: 400 .95rem/1.4 var(--sans); }
