@@ -1453,3 +1453,8 @@ body .work .cap .d, body .hero .pitch, body .points li, body #why .sub, body .co
 body.text-only .work .cap .d, body .hero .hero-grid.textonly .pitch { font-size: clamp(1.05rem, 1.32vw, 1.1875rem); line-height: 1.55; }
 /* body text up to about 20.5px now that rows are one sentence */
 body.text-only .work .cap .d, body .hero .hero-grid.textonly .pitch, body .points li, body #why .sub, body .contact .sub, body .block > .sub { font-size: clamp(1.1rem, 1.42vw, 1.28rem); line-height: 1.5; }
+/* no orphans: never one word alone on a last line */
+h1, h2, .claim, .lede, .label, .mini-h { text-wrap: balance; }
+p, li, dd, dt, .d, .sub, .pitch, .note, .p-why, figcaption { text-wrap: pretty; }
+/* "I grow designers": intro line bold like the row lead-ins above */
+body #people > .sub { font-weight: 700; letter-spacing: -.005em; color: var(--ink); }

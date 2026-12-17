@@ -427,3 +427,23 @@
     ms = set(0); run();
   });
 })();
+
+/* no orphans: join the last two words of each text block with a no-break space (backs up text-wrap: pretty) */
+(function () {
+  const sel = "h1, h2, h3, p, li, dd, figcaption, .lede, .pitch, .note, .sub, .work .d, .claim, .foot span";
+  const glue = el => {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let last = null;
+    while (w.nextNode()) if ((w.currentNode.nodeValue || "").trim()) last = w.currentNode;
+    if (!last) return;
+    const s = last.nodeValue, v = s.replace(/\s+$/, "");
+    if (/\u00a0\S+$/.test(v)) return; /* already joined */
+    const i = v.lastIndexOf(" ");
+    if (i > 0) last.nodeValue = v.slice(0, i) + "\u00a0" + v.slice(i + 1) + s.slice(v.length);
+  };
+  const run = root => root.querySelectorAll(sel).forEach(el => { try { glue(el); } catch (e) {} });
+  run(document);
+  /* the project panel is filled when opened: glue it each time */
+  const p = document.querySelector("dialog.panel");
+  if (p) new MutationObserver(() => { clearTimeout(run.t); run.t = setTimeout(() => run(p), 30); }).observe(p, { childList: true, subtree: true });
+})();
