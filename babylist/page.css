@@ -1443,3 +1443,11 @@ strong del.rv-old + ins.rv-new { display: inline; margin: 0 0 0 .35rem; padding:
 /* no divider lines in the cycling lists */
 .cyc, .cyc > li { border: 0; }
 .cy-h { padding: .85rem 0; }
+/* body text: about 19px, about 70 characters per line, so rows read quickly */
+.work .d, .pitch, .hero-grid.textonly .pitch, .points li, #why .sub, .contact .sub, .block > .sub { font-size: clamp(1.05rem, 1.25vw, 1.1875rem); line-height: 1.55; }
+.work .d { max-width: 44rem; display: block; }
+.points li { max-width: 34rem; }
+#why .sub { max-width: 44rem; }
+.hero-grid.textonly .pitch { max-width: 44rem; }
+body .work .cap .d, body .hero .pitch, body .points li, body #why .sub, body .contact .sub, body .block > .sub { font-size: clamp(1.05rem, 1.32vw, 1.1875rem); line-height: 1.55; }
+body.text-only .work .cap .d, body .hero .hero-grid.textonly .pitch { font-size: clamp(1.05rem, 1.32vw, 1.1875rem); line-height: 1.55; }
