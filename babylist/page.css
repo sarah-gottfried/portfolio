@@ -1614,3 +1614,23 @@ body.gallery .shot-logo .co-logo[data-co="OpenTable"] { height: .85rem; }
 body .work .cap .d strong { margin-bottom: .6rem; }
 /* more space between each image and its bold line */
 body.gallery .work .cap { padding-top: 1.5rem; }
+
+/* "See the work" becomes a quiet arrow: always visible but dimmed, dark on hover (the words stay for screen readers) */
+body .work .cap .go-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+body .work .cap .go, body .work button:hover .cap .go, body .work button:focus-visible .cap .go { opacity: 1; transform: none; }
+body .work .cap .go { color: #b3b1ac; font-size: 1.2rem; line-height: 1; transition: color .25s ease, transform .3s cubic-bezier(.22, .9, .25, 1); }
+body .work button:hover .cap .go, body .work button:focus-visible .cap .go { color: var(--ink); transform: translateX(4px); }
+/* Cards: the arrow sits at the right end of the bold line */
+body.gallery .work .cap { position: relative; }
+body.gallery .work .cap .go { position: absolute; top: calc(1.5rem + .15rem); right: 0; margin: 0; }
+body.gallery .work .cap .d strong { padding-right: 1.8rem; }
+
+/* Cards: the whole image rectangle lifts with a soft shadow on hover */
+body.gallery .work .shot { transition: transform .45s cubic-bezier(.22, .9, .25, 1), box-shadow .45s ease; }
+body.gallery .work button:hover .shot img, body.gallery .work button:focus-visible .shot img { transform: none; }
+body.gallery .work button:hover .shot, body.gallery .work button:focus-visible .shot {
+  transform: translateY(-6px); box-shadow: 0 22px 40px -18px rgba(20, 16, 40, .45), 0 6px 14px -8px rgba(20, 16, 40, .25); }
+@media (prefers-reduced-motion: reduce) {
+  body.gallery .work button:hover .shot, body.gallery .work button:focus-visible .shot { transform: none; }
+  body .work button:hover .cap .go { transform: none; }
+}
