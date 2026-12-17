@@ -1536,3 +1536,11 @@ body #people > .sub { font-weight: 700; letter-spacing: -.005em; color: var(--in
 .bpiece .dpiece { width: 100%; }
 .btag { position: absolute; left: 0; bottom: calc(100% + 1cqw); color: rgba(255,255,255,.92); font: 600 max(7.5px, 1.35cqw)/1.1 var(--sans); letter-spacing: .01em; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .bpiece { transition: none; opacity: 1; transform: none; } }
+
+/* colored background behind the original stage layout */
+.stage.tinted { background: var(--c1); isolation: isolate; overflow: hidden; }
+.stage.tinted > .dbg { z-index: -1; }
+.stage.tinted .slabel { color: rgba(255,255,255,.92); }
+.stage.tinted .steps button { background: rgba(255,255,255,.4); }
+.stage.tinted .steps button[aria-current="step"] { background: #fff; }
+.stage.tinted .steps button:focus-visible { outline-color: #fff; }

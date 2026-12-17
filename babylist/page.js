@@ -243,7 +243,8 @@
     } else if (p.stage) {
       /* Cropped pieces of the work arrive one at a time and stack, each settling from a slight rotation */
       const fr = p.stage.frames, hold = (p.stage.hold || 5) * 1000, pc = v => (v * 100).toFixed(3) + "%";
-      m.innerHTML = `<div class="stage${p.stage.carousel ? " carousel" : ""}${p.stage.drift ? " drift" : ""}${p.stage.short ? " short" : ""}${p.stage.fan ? " fan" : ""}${p.stage.gentle ? " gentle" : ""}" role="group" aria-roledescription="${p.stage.carousel ? "carousel" : "slideshow"}" aria-label="${esc(p.title)}">
+      m.innerHTML = `<div class="stage${p.stage.carousel ? " carousel" : ""}${p.stage.drift ? " drift" : ""}${p.stage.short ? " short" : ""}${p.stage.fan ? " fan" : ""}${p.stage.gentle ? " gentle" : ""}${p.stage.bg ? " tinted" : ""}" role="group" aria-roledescription="${p.stage.carousel ? "carousel" : "slideshow"}" aria-label="${esc(p.title)}"${p.stage.bg ? ` style="--c1:${p.stage.bg[0]};--c2:${p.stage.bg[1]};--c3:${p.stage.bg[2]};--c4:${p.stage.bg[3]}"` : ""}>
+        ${p.stage.bg ? `<span class="dbg" aria-hidden="true"><i></i><i></i><i></i></span>` : ""}
         ${fr.map((f, i) => {
           const [x, y, w, h] = f.crop, ar = (w * f.size[0]) / (h * f.size[1]);
           /* fade every edge into the stage: cropped edges fade further than the page's own edges */
