@@ -315,7 +315,7 @@ window.PROJECTS = [
     company: "Hinge Health", year: "2024",
     badges: ["Vision"],
     title: "A vision for AI-powered personalization",
-    why: "Created AI guidelines and a vision for Hinge Health’s personalization team; the ideas went onto their roadmap, and teams still use the guidelines.",
+    why: "Created AI guidelines and a vision for how Hinge Health personalizes the member experience; the ideas went straight onto the roadmap.",
     stage: { hold: 0.75, drift: true, frames: [
       { img: "img/hinge-ai-home.webp", mframe: true, notag: true, size: [398, 852], crop: [0.0101, 0.0023, 0.9799, 0.9906], front: [0.5, 0.375, 1.12], past: [0.5, 0.375, 1.12, 0],
         tag: "A home built around you", label: "A home screen built around each member’s goals and interests", alt: "Concept home screen: “Morning, Rowan,” a weather-based suggestion to walk outside, Rowan’s program for shoulder and back, and “For you” stretches chosen because of an interest in tennis" },
@@ -392,7 +392,7 @@ window.PROJECTS = [
     company: "Hinge Health", year: "2021–2022",
     badges: ["Beta"],
     title: "Your phone as a form coach: I designed the MVP, then handed it off",
-    why: "Set the strategy and designed the MVP for a new computer-vision experience at Hinge Health, then helped hire the designer who took it over.",
+    why: "Set the strategy and designed the MVP for new technology at Hinge Health, then helped hire the designer who took it over.",
     stage: { wall: [[2, 6, 0], [5, 1, 4], [0, 3, 2], [4, 7, 5]], wallAr: 0.4621, wallW: 96, wallOff: [-30, -6, -22, -2], wallClass: "phonewall", frames: [
       { img: "img/hinge-cv-floor.webp", size: [924, 2000], crop: [0, 0, 1, 1], alt: "Setup: place your phone on the floor, 5 to 7 feet away" },
       { img: "img/hinge-fc-14-turn-sideways.webp", size: [414, 896], crop: [0, 0, 1, 1], alt: "“Turn sideways”: the camera tracks the member’s joints in red while they face the phone" },
