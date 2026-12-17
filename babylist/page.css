@@ -1582,3 +1582,14 @@ body .work .cap .cl { height: 1.8rem; }
 body .work .cap .cl .co-logo[data-co="Yahoo"] { height: 1.1rem; }
 body .work .cap .cl .co-logo[data-co="Hinge Health"] { height: 1.75rem; }
 body .work .cap .cl .co-logo[data-co="OpenTable"] { height: 1.25rem; }
+
+/* logo moves below the description, a little smaller; airier bold line, tighter description */
+body .work .cap .d { order: 1; }
+body .work .cap .cl { order: 2; height: 1.5rem; margin: .75rem 0 0; }
+body .work .cap .go { order: 3; }
+body .work .cap .cl .co-logo[data-co="Yahoo"] { height: .9rem; }
+body .work .cap .cl .co-logo[data-co="Hinge Health"] { height: 1.45rem; }
+body .work .cap .cl .co-logo[data-co="OpenTable"] { height: 1.05rem; }
+body.text-only .work .cap .cl { grid-column: 1; margin-top: .6rem; }
+body .work .cap .d strong { line-height: 1.45; margin-bottom: .35rem; }
+body .work .cap .d .dt { line-height: 1.42; }
