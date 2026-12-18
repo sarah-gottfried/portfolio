@@ -1751,3 +1751,5 @@ body.gallery .work .cap .d strong, body .points li > span, body .points li, body
 .shot .cstage[data-cs="z4"] .stage { transform: translateX(4.8%) scale(1.1); transform-origin: 50% 45%; }
 .shot .cstage[data-cs="l3"] .stage { transform: translate(3%, 5%) scale(1.45); }
 .shot .cstage[data-cs="ho"] .ctile.screen:nth-of-type(2), .shot .cstage[data-cs="ho"] .ctile.screen:nth-of-type(3) { top: 8% !important; }
+/* points can set their own line breaks with \n */
+.points li > span { white-space: pre-line; }

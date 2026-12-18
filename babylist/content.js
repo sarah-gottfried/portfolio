@@ -510,7 +510,7 @@ window.SECTIONS = [
     claim: "I grow designers",
     sub: "As an IC, I’ve been hiring and developing designers for years. Next, I want a team of my own.",
     points: [
-      "Top 1% of mentors on ADPList (July 2024)",
+      "Top 1% of mentors on ADPList\n(July 2024)",
       "Google Launchpad Accelerator mentor, 2017–2019",
       "Wrote interview guidelines at Lyft and Hinge Health, including two on-site design exercises",
       "Helped grow Hinge Health’s design team from 4 to 32, interviewing 130+ candidates and stepping into recruiting when my team had no manager",
@@ -572,7 +572,7 @@ window.SECTIONS_V2 = [
     points: [
       /* two columns that read down: the first two on the left, the last two on the right */
       "Helped grow Hinge Health’s design team from 4 to 32, sourcing candidates and interviewing 130+",
-      "Top 1% of mentors on ADPList (July 2024)",
+      "Top 1% of mentors on ADPList\n(July 2024)",
       "Wrote the design interview process every interviewer used at Lyft and Hinge Health",
       "Advised startups as a UX mentor in Google’s Launchpad Accelerator, 2017–2019",
     ] },
