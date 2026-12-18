@@ -71,7 +71,7 @@ window.PROJECTS = [
     why: "Stepped in as acting PM on a top Yahoo Search priority, and we launched seven features in a month.",
     img: "img/yahoo-super-top.webp", fit: "screen", thumb: "img/yahoo-st-finance.webp",
     alt: "A full-width Yahoo Search section for a trending news topic: why it’s trending, what five sources are saying, coverage from the left, center and right, top stories and related topics, above the regular results",
-    stage: { bg: ["#26145e", "#8e4fe8", "#5a6ee0", "#f2a8cc"], wall: [[0, 2], [1, 4], [3, 5]], wallAr: 2000 / 1120, hold: 0.55, frames: [
+    stage: { bg: ["#26145e", "#8e4fe8", "#5a6ee0", "#f2a8cc"], wall: [[0, 2], [1, 4], [3, 5]], wallAr: 2000 / 1120, wallW: 112, wallCenter: { img: "img/yahoo-st-people.webp", w: 0.52, ar: 2000 / 1515, alt: "Launched people answer for a LeBron James search, shown larger in the middle" }, hold: 0.55, frames: [
       { img: "img/yahoo-st-finance.webp", bare: true, size: [2000, 1575], crop: [0, 0, 1, 1], front: [0.3700, 0.2899, 0.8424], past: [0.3700, 0.2899, 0.8424, 0],
         tag: "Finance", label: "Launched: finance", alt: "Launched finance answer for a Tesla stock search: price chart, key stats, earnings, related stocks and news, above analyst views and quarterly financials" },
       { img: "img/yahoo-st-sports.webp", bare: true, size: [2000, 1292], crop: [0, 0, 1, 1], front: [0.4200, 0.2782, 0.7674], past: [0.4200, 0.2782, 0.7674, 0],

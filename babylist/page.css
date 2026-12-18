@@ -78,10 +78,10 @@ body.locked { overflow: hidden; }
 @media (max-width: 560px) { .work { grid-template-columns: 1fr; } }
 .work button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
 .shot { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; background: #fff; }
-.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .6s var(--ease); }
+.shot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .6s var(--ease); }
 .shot.blank { background: var(--well); }
 .word { font: 600 clamp(1.9rem, 3.4vw, 2.9rem)/1 var(--sans); letter-spacing: -.03em; transition: transform .6s var(--ease); }
-.work button:hover .shot img, .work button:hover .word { transform: scale(1.03); }
+.work button:hover .shot > img, .work button:hover .word { transform: scale(1.03); }
 .cap { display: flex; flex-direction: column; gap: .15rem; padding-top: .9rem; }
 .cap .t { font: 400 1.05rem/1.4 var(--serif); }
 .cap .m { font: 400 .95rem/1.4 var(--serif); color: var(--ink-3); }
@@ -160,21 +160,21 @@ dialog.panel.in::backdrop { background: rgba(0,0,0,.4); }
 }
 
 /* photos fill their frame instead of floating on white */
-.shot img.cover, .p-media img.cover { object-fit: cover; }
+.shot > img.cover, .p-media img.cover { object-fit: cover; }
 
 /* a printed insert: shown as a card lying on a surface */
 .fit-insert { background: linear-gradient(160deg, #eeeeee, #e2e2e2); }
-.shot img.insert, .p-media img.insert {
+.shot > img.insert, .p-media img.insert {
   inset: auto; position: relative; width: 78%; height: auto; object-fit: initial;
   border-radius: 6px; transform: rotate(-2.5deg);
   box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 12px 28px -8px rgba(0,0,0,.28);
 }
-.work button:hover .shot img.insert { transform: rotate(-1deg) scale(1.03); }
-.shot img.insert, .p-media img.insert { filter: brightness(1.13) contrast(1.06) saturate(1.05); }
+.work button:hover .shot > img.insert { transform: rotate(-1deg) scale(1.03); }
+.shot > img.insert, .p-media img.insert { filter: brightness(1.13) contrast(1.06) saturate(1.05); }
 
 /* a full-page screenshot: the card shows its top; the panel shows all of it */
 .shot.fit-screen { background: #f6f6f6; box-shadow: inset 0 0 0 1px var(--line); }
-.shot img.screen { inset: 6% 6% 0; width: 88%; height: 94%; object-fit: cover; object-position: top; border-radius: 6px 6px 0 0; box-shadow: 0 6px 24px -10px rgba(0,0,0,.25); }
+.shot > img.screen { inset: 6% 6% 0; width: 88%; height: 94%; object-fit: cover; object-position: top; border-radius: 6px 6px 0 0; box-shadow: 0 6px 24px -10px rgba(0,0,0,.25); }
 .p-media.fit-screen { aspect-ratio: auto; display: block; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
 .p-media img.screen { position: static; inset: auto; width: 100%; height: auto; }
 
@@ -203,8 +203,8 @@ dialog.panel.in::backdrop { background: rgba(0,0,0,.4); }
 /* screenshots cropped to the detail that makes the point (full design opens in the panel) */
 .shot.fit-crop { overflow: visible; background: #fff; border-radius: 10px; border: 1px solid rgba(0,0,0,.1);
   box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 18px 40px -14px rgba(0,0,0,.28); }
-.shot.fit-crop img.crop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 10px; }
-.work button:hover .shot.fit-crop img.crop { transform: none; }
+.shot.fit-crop > img.crop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 10px; }
+.work button:hover .shot.fit-crop > img.crop { transform: none; }
 .work button:hover .shot.fit-crop { box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 24px 48px -14px rgba(0,0,0,.34); }
 .shot.fit-crop { transition: box-shadow .25s ease; }
 
@@ -274,14 +274,14 @@ dialog.panel.in::backdrop { background: rgba(0,0,0,.4); }
 .gallery .shot[data-co="lyft"]        { --g1: #ff5fd2; --g2: #a3008a; --g3: #3b0d5c; --g4: #ffb3e9; }
 
 /* the screen floats in a frosted frame */
-.gallery .shot img, .gallery .shot img.crop, .gallery .shot img.screen, .gallery .shot img.insert {
+.gallery .shot > img, .gallery .shot > img.crop, .gallery .shot > img.screen, .gallery .shot > img.insert {
   position: relative; inset: auto; width: 80%; height: auto; max-height: 82%; object-fit: cover; object-position: top left;
   border: 9px solid rgba(255,255,255,.4); background-clip: padding-box; border-radius: 16px; background-color: #fff;
   box-shadow: 0 2px 6px rgba(0,0,0,.12), 0 30px 60px -20px rgba(0,0,0,.55); transform: none; filter: none; z-index: 1;
 }
-.gallery .shot img.crop { aspect-ratio: 4 / 3; }
-.gallery .work li.lead .shot img { width: 62%; }
-.gallery .work button:hover .shot img { transform: translateY(-4px); transition: transform .5s var(--ease); }
+.gallery .shot > img.crop { aspect-ratio: 4 / 3; }
+.gallery .work li.lead .shot > img { width: 62%; }
+.gallery .work button:hover .shot > img { transform: translateY(-4px); transition: transform .5s var(--ease); }
 /* projects without a picture: the word, large, in white */
 .gallery .shot.blank .word { position: relative; z-index: 1; color: #fff; font: 400 clamp(2.4rem, 5vw, 4.25rem)/1 var(--serif); letter-spacing: -.01em; text-shadow: 0 2px 24px rgba(0,0,0,.25); }
 
@@ -299,7 +299,7 @@ dialog.panel.in::backdrop { background: rgba(0,0,0,.4); }
 .cap .fill { display: block; margin-top: .45rem; font: 400 .95rem/1.4 var(--sans); }
 .gallery .work li.lead:not(:nth-last-child(odd)) { grid-column: auto; }
 .gallery .work li.lead:not(:nth-last-child(odd)) .shot { aspect-ratio: 4 / 3; }
-.gallery .work li.lead:not(:nth-last-child(odd)) .shot img { width: 80%; }
+.gallery .work li.lead:not(:nth-last-child(odd)) .shot > img { width: 80%; }
 .text-only .work .cap .fill { grid-column: 1; }
 
 /* =========================================================
@@ -380,9 +380,9 @@ dialog.panel.in::backdrop { background: rgba(0,0,0,.4); }
 }
 .gallery .work li.lead, .gallery .work li.lead:not(:nth-last-child(odd)) { grid-column: auto; }
 .gallery .work li.lead .shot { aspect-ratio: 4 / 3; }
-.gallery .shot img, .gallery .shot img.crop, .gallery .shot img.screen, .gallery .shot img.insert,
-.gallery .work li.lead .shot img { width: 86%; max-height: 86%; border-width: 7px; border-radius: 13px; }
-.gallery .shot img.screen, .gallery .shot img.insert { object-fit: contain; }
+.gallery .shot > img, .gallery .shot > img.crop, .gallery .shot > img.screen, .gallery .shot > img.insert,
+.gallery .work li.lead .shot > img { width: 86%; max-height: 86%; border-width: 7px; border-radius: 13px; }
+.gallery .shot > img.screen, .gallery .shot > img.insert { object-fit: contain; }
 .gallery .shot.blank .word { font-size: clamp(2rem, 3.4vw, 3.25rem); }
 .gallery .cap { padding-top: 1rem; }
 .gallery .cap .ttl .n { font-size: clamp(1.4rem, 1.9vw, 1.75rem); }
@@ -1550,7 +1550,7 @@ body #people > .sub { font-weight: 700; letter-spacing: -.005em; color: var(--in
 .gallery .shot.tinted > .dbg { z-index: -1; }
 .gallery .shot.tinted > .dbg i { filter: blur(clamp(24px, 3vw, 48px)); }
 .gallery .shot.tinted::after { display: none; }
-.gallery .shot.tinted img { position: relative; z-index: 1; }
+.gallery .shot.tinted > img { position: relative; z-index: 1; }
 /* smaller text for three columns */
 body.gallery .work .cap .d { font-size: clamp(1rem, 1.12vw, 1.0625rem); line-height: 1.5; max-width: none; }
 body.gallery .work .cap .d strong { display: inline; font-weight: 700; }
@@ -1627,7 +1627,7 @@ body.gallery .work .cap .d strong { padding-right: 1.8rem; }
 
 /* Cards: the whole image rectangle lifts with a soft shadow on hover */
 body.gallery .work .shot { transition: transform .45s cubic-bezier(.22, .9, .25, 1), box-shadow .45s ease; }
-body.gallery .work button:hover .shot img, body.gallery .work button:focus-visible .shot img { transform: none; }
+body.gallery .work button:hover .shot > img, body.gallery .work button:focus-visible .shot > img { transform: none; }
 body.gallery .work button:hover .shot, body.gallery .work button:focus-visible .shot {
   transform: translateY(-6px); box-shadow: 0 22px 40px -18px rgba(20, 16, 40, .45), 0 6px 14px -8px rgba(20, 16, 40, .25); }
 @media (prefers-reduced-motion: reduce) {
@@ -1648,3 +1648,20 @@ body.gallery .shot > img { border: 0; border-radius: 6px; background-color: tran
 body.gallery .shot.fit-crop > img.crop { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; border-radius: 0; box-shadow: none; object-fit: cover; object-position: top left; }
 body.gallery .shot.blank .word { color: var(--ink); text-shadow: none; }
 .stage.solo .spiece, .stage.solo .spiece.on, .stage.solo .spiece.past { transform: none !important; }
+
+/* Cards that show a still version of their panel: the finished arrangement, no motion, no labels */
+.shot .cstage { position: absolute; inset: 0; display: block; margin: 0; }
+.shot .cstage .stage { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; background: transparent; }
+.stage.still, .stage.still * { transition: none !important; }
+.stage.still .wtrack { animation: none !important; }
+.stage.still .steps, .stage.still .scap, .stage.still .slabel, .shot .cstage .mpause { display: none !important; }
+body.gallery .shot.cardstage { background: #f1f0ed; }
+body.gallery .shot.cs-nobox { background: transparent; overflow: visible; }
+body.gallery .work button:hover .shot.cs-nobox, body.gallery .work button:focus-visible .shot.cs-nobox { box-shadow: none; }
+
+/* Email buttons: the copy icon is always there, faint; it darkens on hover or focus. The button never changes size */
+.btn.copy .ci, .btn.copy:hover .ci, .btn.copy:focus-visible .ci, .btn.copy.done .ci { width: 14px; margin-left: .5rem; }
+.btn.copy .ci { opacity: .35; transition: opacity .2s ease; }
+.btn.copy:hover .ci, .btn.copy:focus-visible .ci { opacity: 1; }
+.stage.still .smask { animation: none !important; opacity: 0 !important; }
+.stage.still .wcenter img { border-radius: clamp(6px, 1cqw, 10px); box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 24px 50px -20px rgba(0,0,0,.45); }

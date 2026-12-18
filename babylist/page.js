@@ -5,7 +5,8 @@
   const V2 = true; /* the page ships as V2 only */
   window.__mountStage = (id, el, ctl) => mount(byId(id), el, ctl);
   const TINT = false; /* colored blurred backgrounds behind project images; false = the plain gray stages */
-  const SOLO = true; /* stacked panels show only their biggest image, centered; wallpaper panels stay wallpaper */
+  const SOLO = false; /* stacked panels show only their biggest image, centered; wallpaper panels stay wallpaper */
+  const CARD = { yt: "box", ys: "wall", ho: "nobox", z1: "wall", v2: "nobox", z4: "nobox", l3: "nobox", v1: "wall" };
   const CYCLE = false; /* sections show only bold lines and cycle through one open item; false = the full list (tag babylist-full-v2) */
   const P = window.PROJECTS, S = V2 ? window.SECTIONS_V2 : window.SECTIONS;
   if (V2 && window.HERO_V2) { $(".hero .lede").textContent = window.HERO_V2.lede; $(".hero .note").textContent = window.HERO_V2.note; $(".hero .note").hidden = !window.HERO_V2.note;
@@ -83,6 +84,12 @@
 
   /* one section per claim */
   const used = new Set();
+  setTimeout(() => $$(".cstage").forEach(el => {
+    const p = byId(el.dataset.cs); if (!p) return;
+    mount(p, el, {}, true);
+    el.classList.add("cstage");
+    const st = $(".stage", el); if (st) st.classList.add("still");
+  }), 0);
   $("#sections").innerHTML = S.map((s, si) => {
     (s.work || []).forEach(id => used.add(id));
     const tile = p => p.thumb || p.img
@@ -106,7 +113,7 @@
       : s.work
       ? `<div class="split">${stack}<ul class="work">${s.work.map(byId).map((p, i, all) => `
           <li${i === 0 ? ' class="lead"' : ""}><button type="button" data-open="${p.id}" aria-haspopup="dialog">
-            <span data-co="${(p.company || "").toLowerCase().replace(/[^a-z]+/g, "")}" class="shot${p.img ? "" : " blank"}${p.thumb ? " fit-crop" : p.fit ? " fit-" + p.fit : ""}${p.stage && TINT && p.stage.bg ? " tinted" : ""}"${p.stage && TINT && p.stage.bg ? ` style="--c1:${p.stage.bg[0]};--c2:${p.stage.bg[1]};--c3:${p.stage.bg[2]};--c4:${p.stage.bg[3]}"` : ""}>${p.stage && TINT && p.stage.bg ? `<span class="dbg" aria-hidden="true"><i></i><i></i><i></i></span>` : ""}${p.thumb ? `<img src="${p.thumb}" alt="${esc(p.alt)}" loading="lazy" class="crop">` : media(p, 1000)}${logo(p) ? `<span class="shot-logo" aria-hidden="true">${logo(p).replace(/alt="[^"]*"/, 'alt=""')}</span>` : ""}<span class="peek" aria-hidden="true">Open project</span></span>
+            <span data-co="${(p.company || "").toLowerCase().replace(/[^a-z]+/g, "")}" class="shot${CARD[p.id] && p.stage ? " cardstage cs-" + CARD[p.id] : ""}${p.img ? "" : " blank"}${p.thumb ? " fit-crop" : p.fit ? " fit-" + p.fit : ""}${p.stage && TINT && p.stage.bg ? " tinted" : ""}"${p.stage && TINT && p.stage.bg ? ` style="--c1:${p.stage.bg[0]};--c2:${p.stage.bg[1]};--c3:${p.stage.bg[2]};--c4:${p.stage.bg[3]}"` : ""}>${p.stage && TINT && p.stage.bg ? `<span class="dbg" aria-hidden="true"><i></i><i></i><i></i></span>` : ""}${CARD[p.id] && p.stage ? `<span class="cstage" data-cs="${p.id}" role="img" aria-label="${esc(p.alt || p.name || "")}"></span>` : p.thumb ? `<img src="${p.thumb}" alt="${esc(p.alt)}" loading="lazy" class="crop">` : media(p, 1000)}${logo(p) ? `<span class="shot-logo" aria-hidden="true">${logo(p).replace(/alt="[^"]*"/, 'alt=""')}</span>` : ""}<span class="peek" aria-hidden="true">Open project</span></span>
             <span class="cap">${logo(p) ? `<span class="cl">${logo(p)}</span>` : ""}<span class="ttl"><span class="n">${esc((s.names || {})[p.id] || p.name || p.title)}</span><span class="co">${esc(meta(p))}${p.year ? "" : ` <span class="todo">year?</span>`}</span></span><span class="d"><strong>${rv((s.names || {})[p.id] || p.name || p.title, (RV.names || {})[p.id])}</strong> <span class="dt">${rv(p.why, (RV.why || {})[p.id])}</span></span>${(p.fill || []).map(f => `<span class="fill"><span class="todo">${esc(f)}</span></span>`).join("")}<span class="m"><span>${esc(meta(p))}</span>${p.year ? "" : ` <span class="todo">add year</span>`}</span><span class="go"><span class="go-t">See the work</span> <span aria-hidden="true">→</span></span></span>
           </button></li>`).join("")}</ul></div>`
       : `<ul class="points" style="--rows:${Math.ceil(s.points.length / 2)}">${s.points.map((t, i) =>
@@ -164,7 +171,7 @@
   (window.requestIdleCallback || (cb => setTimeout(cb, 800)))(() => P.forEach(p => p.stage && p.stage.frames.forEach(raster)));
 
   /* builds a project's media (the gray stage and its pieces) into m; ctl holds that slot's timers */
-  function mount(p, m, ctl) {
+  function mount(p, m, ctl, still) {
     clearTimeout(ctl.zt); clearTimeout(ctl.zd); ctl.tok = {};
     m.className = "p-media" + (p.img ? "" : " blank") + (p.fit ? " fit-" + p.fit : "") + (p.stage ? " staged" : "");
     m.innerHTML = media(p, 1500);
@@ -300,11 +307,11 @@
         if (ctl.tok !== token) return;
         urls.forEach((u, i) => { if (!u) return; const im = $(".swin img", pieces[i]); im.src = u; im.style.cssText = "width:100%;left:0;top:0"; });
         st.classList.remove("loading");
-        auto(0);
+        if (still) { show(fr.length - 1); st.classList.add("settled"); } else auto(0);
       });
       dots.forEach((d, k) => d.addEventListener("click", () => { cap.setAttribute("aria-live", "polite"); clearTimeout(ctl.zt); if (loop) auto(k); else show(k); }));
     }
-    if (p.stage && (p.stage.wall || (p.stage.drift && !SOLO)) && !reduce) {
+    if (p.stage && (p.stage.wall || (p.stage.drift && !SOLO)) && !reduce && !still) {
       const pb = document.createElement("button"); pb.type = "button"; pb.className = "mpause";
       const set = () => { m.classList.toggle("paused", motionPaused); pb.setAttribute("aria-label", motionPaused ? "Play animation" : "Pause animation"); pb.innerHTML = motionPaused ? ICON_PLAY : ICON_PAUSE; };
       pb.addEventListener("click", () => { motionPaused = !motionPaused; set(); });
