@@ -1688,3 +1688,9 @@ body.gallery .work .cap .cl .co-logo[data-co="OpenTable"] { height: 1rem; }
 @media (min-width: 761px) { body.gallery .work .cap .d strong { min-height: calc(2em * 1.45); } }
 body.gallery .shot.tinted > .dbg { background: color-mix(in srgb, var(--c2) 32%, #ebe8e3); }
 body.gallery .shot.tinted > .dbg i { opacity: .5; filter: blur(clamp(30px, 4vw, 60px)) saturate(.6); }
+
+/* Card backgrounds: a heavily blurred, softened crop of the project's own work instead of brand colors */
+body.gallery .shot.tinted { background: #efede9; }
+.shot .bblur { position: absolute; inset: -18%; z-index: 0; background-size: cover; background-position: center;
+  filter: blur(clamp(28px, 3.2vw, 48px)) saturate(.85); transform: scale(1.1); opacity: .9; pointer-events: none; }
+.shot .bblur::after { content: ""; position: absolute; inset: 0; background: rgba(250, 248, 245, .38); }
