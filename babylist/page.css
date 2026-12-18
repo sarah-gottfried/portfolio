@@ -1753,3 +1753,14 @@ body.gallery .work .cap .d strong, body .points li > span, body .points li, body
 .shot .cstage[data-cs="ho"] .ctile.screen:nth-of-type(2), .shot .cstage[data-cs="ho"] .ctile.screen:nth-of-type(3) { top: 8% !important; }
 /* points can set their own line breaks with \n */
 .points li > span { white-space: pre-line; }
+
+/* Project panel: the same soft blue blur as the cards, behind the images */
+#p-media .stage { isolation: isolate; overflow: hidden; background: #efede9; }
+#p-media .stage > .bblur { position: absolute; inset: -18%; z-index: -1; background-size: 500%; pointer-events: none;
+  filter: blur(clamp(22px, 2.6vw, 40px)) saturate(1.15); transform: scale(1.1); }
+#p-media .stage > .bblur::after { content: ""; position: absolute; inset: 0; background: rgba(250, 248, 245, .22); }
+
+/* Write in Gmail: the arrow gets the copy icon's treatment, faint until hover; the button itself doesn't fade */
+.btn.ghost .ai { opacity: .35; transition: opacity .2s ease; }
+.btn.ghost:hover .ai, .btn.ghost:focus-visible .ai { opacity: 1; }
+.btn.ghost:hover, .btn.ghost:focus-visible { opacity: 1; }

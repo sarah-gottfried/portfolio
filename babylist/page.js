@@ -13,12 +13,12 @@
   const BLUE = [["img/yahoo-trending-srp2.webp", .21, .46], ["img/yahoo-st-weather.webp", .71, .88], ["img/onb-coach-tile.webp", .46, .21]];
   /* every row uses the same three soft blues, left to right, taken from the top row's own images */
   const BLUR = { yt: BLUE[0], ys: BLUE[1], ho: BLUE[2], z1: BLUE[0], v2: BLUE[1], z4: BLUE[2], l3: BLUE[0], v1: BLUE[1] };
-  const blurBg = p => {
-    const b = BLUR[p.id], k = 5;
-    if (!b) return `background-image:url(${(p.stage.frames && p.stage.frames[0] && p.stage.frames[0].img) || p.thumb || p.img})`;
-    const pos = v => (Math.min(1, Math.max(0, (v * k - .5) / (k - 1))) * 100).toFixed(1) + "%";
+  const blurStyle = b => {
+    const k = 5, pos = v => (Math.min(1, Math.max(0, (v * k - .5) / (k - 1))) * 100).toFixed(1) + "%";
     return `background-image:url(${b[0]});background-size:${k * 100}%;background-position:${pos(b[1])} ${pos(b[2])}`;
   };
+  const blurBg = p => BLUR[p.id] ? blurStyle(BLUR[p.id])
+    : `background-image:url(${(p.stage.frames && p.stage.frames[0] && p.stage.frames[0].img) || p.thumb || p.img})`;
   const CYCLE = false; /* sections show only bold lines and cycle through one open item; false = the full list (tag babylist-full-v2) */
   const P = window.PROJECTS, S = V2 ? window.SECTIONS_V2 : window.SECTIONS;
   if (V2 && window.HERO_V2) { $(".hero .lede").textContent = window.HERO_V2.lede; $(".hero .note").textContent = window.HERO_V2.note; $(".hero .note").hidden = !window.HERO_V2.note;
@@ -344,6 +344,9 @@
     const p = byId(id); openId = id;
     $("#p-meta").textContent = meta(p);
     mount(p, $("#p-media"), fill);
+    /* the same soft blue blur as the cards, behind the project's images */
+    { const st = $(".stage", $("#p-media")); const b = BLUR[p.id] || BLUE[[...p.id].reduce((n, c) => n + c.charCodeAt(0), 0) % BLUE.length];
+      if (st && CTINT && b) st.insertAdjacentHTML("afterbegin", `<span class="bblur" aria-hidden="true" style="${blurStyle(b)}"></span>`); }
     $("#p-title").textContent = p.title;
     $("#p-why").textContent = p.why;
     let ab = $("#p-about");
