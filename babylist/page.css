@@ -1703,3 +1703,19 @@ body.gallery .shot.tinted { background: #efede9; }
 .logos li.logo-tip::after { white-space: normal; width: 17rem; text-align: left; line-height: 1.4; bottom: auto; top: calc(100% + .6rem); }
 /* Hinge Health projects: one line on what the company does, under the description */
 .p-about { margin: .6rem 0 0; font: 400 .95rem/1.5 var(--sans); color: #6a6a6a; max-width: 40rem; }
+
+/* No "Open project" button on the images */
+.shot .peek { display: none !important; }
+
+/* Card crops: some arrangements sit lower and run off the bottom edge, or grow; set per card */
+.shot .cstage .stage { transform-origin: 50% 0; }
+.shot .cstage[data-cs="yt"] .stage { transform: translateY(13%); }
+.shot .cstage[data-cs="ho"] .stage { transform: translateY(14%); }
+.shot .cstage[data-cs="v2"] .stage { transform: translateY(11%); }
+.shot .cstage[data-cs="z4"] .stage { transform: translate(1.4%, 4%) scale(1.12); }
+.shot .cstage[data-cs="l3"] .stage { transform: translateY(16%) scale(1.45); }
+
+/* The lead row's titles are one line each: no reserved second line */
+@media (min-width: 761px) { body.gallery #lead .work .cap .d strong { min-height: 0; } }
+/* still cards: the reveal mask belongs to the animation; with no animation it would hide the screen */
+.stage.still .swin { -webkit-mask-image: none !important; mask-image: none !important; }

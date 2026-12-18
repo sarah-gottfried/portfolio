@@ -71,7 +71,7 @@ window.PROJECTS = [
     why: "Stepped in as acting PM on a top Yahoo Search priority, and we launched seven features in a month.",
     img: "img/yahoo-super-top.webp", fit: "screen", thumb: "img/yahoo-st-finance.webp",
     alt: "A full-width Yahoo Search section for a trending news topic: why it’s trending, what five sources are saying, coverage from the left, center and right, top stories and related topics, above the regular results",
-    stage: { bg: ["#26145e", "#8e4fe8", "#5a6ee0", "#f2a8cc"], wall: [[0, 2], [1, 4], [3, 5]], wallAr: 2000 / 1120, wallW: 112, wallCenter: { img: "img/yahoo-st-people.webp", w: 0.52, ar: 2000 / 1515, alt: "Launched people answer for a LeBron James search, shown larger in the middle" }, hold: 0.55, frames: [
+    stage: { bg: ["#26145e", "#8e4fe8", "#5a6ee0", "#f2a8cc"], wall: [[0, 2], [1, 4], [3, 5]], wallAr: 2000 / 1120, hold: 0.55, frames: [
       { img: "img/yahoo-st-finance.webp", bare: true, size: [2000, 1575], crop: [0, 0, 1, 1], front: [0.3700, 0.2899, 0.8424], past: [0.3700, 0.2899, 0.8424, 0],
         tag: "Finance", label: "Launched: finance", alt: "Launched finance answer for a Tesla stock search: price chart, key stats, earnings, related stocks and news, above analyst views and quarterly financials" },
       { img: "img/yahoo-st-sports.webp", bare: true, size: [2000, 1292], crop: [0, 0, 1, 1], front: [0.4200, 0.2782, 0.7674], past: [0.4200, 0.2782, 0.7674, 0],
@@ -195,7 +195,7 @@ window.PROJECTS = [
     thumb: "img/onb-signup-tile.webp",
     badges: ["Shipped"],
     title: "Asked to fix coaching. The real problem was onboarding.",
-    why: "Hinge Health asked us to fix coaching; our research showed the real problem was onboarding, and the PM and I got the roadmap refocused.",
+    why: "Hinge Health asked us to improve coaching. Our research showed onboarding was the real problem, so the PM and I refocused the roadmap.",
     glance: { role: "Lead designer, new squad", platform: "Web sign-up, iOS and Android", when: "2019–2020" },
     story: {
       problem: "My first project at Hinge Health, a virtual physical therapy company that started by treating chronic pain with exercises and health coaching to build lasting habits. Coaches were central to the experience, and the head of product asked our squad to improve the member–coach relationship.",
@@ -554,12 +554,12 @@ window.SECTIONS_V2 = [
   { id: "own", label: "Own the outcome", over: "You need someone accountable for results",
     claim: "I own the experience, and the outcome",
     work: ["yt", "ys", "ho"],
-    names: { yt: "Start with the vision, begin with the first step", ys: "Do whatever it takes to get things done", ho: "Identify the right problem to solve" } },
+    names: { yt: "Start with the vision, begin with the first step", ys: "Do whatever it takes to get things done", ho: "Identify the right problem to solve, not just the one we were given" } },
 
   { id: "start", label: "Start new things", over: "You need a builder who pushes past safe, incremental work",
     claim: "I start new things, then hand them off to grow",
     work: ["z1", "v2", "z4"],
-    names: { z1: "Lay the groundwork for others to succeed", v2: "Set a strategy that aligns with company goals", z4: "Break new ground for the business" } },
+    names: { z1: "Lay the groundwork for others to succeed", v2: "Set a strategy that aligns with company goals", z4: "Break new ground for the business and take a new product to beta" } },
 
   { id: "lead", label: "Lead across teams", over: "You need someone who raises the bar across teams",
     claim: "I lead across teams",
