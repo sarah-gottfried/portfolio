@@ -554,12 +554,12 @@ window.SECTIONS_V2 = [
   { id: "own", label: "Own the outcome", over: "You need someone accountable for results",
     claim: "I own the experience, and the outcome",
     work: ["yt", "ys", "ho"],
-    names: { yt: "Start with the vision, begin with the first step", ys: "Do whatever it takes to get things done", ho: "Identify the right problem to solve, not just the one we were given" } },
+    names: { yt: "Start with the vision, begin with the first step", ys: "Do whatever it takes to get things done", ho: "Identify the right problem, not just the one we were given" } },
 
   { id: "start", label: "Start new things", over: "You need a builder who pushes past safe, incremental work",
     claim: "I start new things, then hand them off to grow",
     work: ["z1", "v2", "z4"],
-    names: { z1: "Lay the groundwork for others to succeed", v2: "Set a strategy that aligns with company goals", z4: "Break new ground for the business and take a new product to beta" } },
+    names: { z1: "Lay the groundwork for others to succeed", v2: "Set a strategy that aligns with company goals", z4: "Break new ground and take a new product to beta" } },
 
   { id: "lead", label: "Lead across teams", over: "You need someone who raises the bar across teams",
     claim: "I lead across teams",

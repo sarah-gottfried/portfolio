@@ -1744,3 +1744,10 @@ body.gallery .shot.tinted { background: #efede9; }
 .shot .cstage[data-cs="yt"] .stage { transform: none; }
 .shot .cstage[data-cs="yt"] .spiece:nth-of-type(1), .shot .cstage[data-cs="yt"] .spiece:nth-of-type(2) { display: none; }
 .shot .cstage[data-cs="yt"] .spiece:nth-of-type(3) { --fx: .5 !important; --fy: .37 !important; --fs: .96 !important; --px: .5 !important; --py: .37 !important; --ps: .96 !important; }
+
+/* One size for the lead line, card titles, the "I grow designers" points and the Why Babylist lines (weights stay as they are) */
+body.gallery .work .cap .d strong, body .points li > span, body .points li, body .hero .pitch, body #why .sub { font-size: clamp(1.15rem, 1.42vw, 1.4rem) !important; }
+/* Card images: OpenTable pair centered; handbook nudged right to balance its fanned pages, and a little higher; onboarding a little higher */
+.shot .cstage[data-cs="z4"] .stage { transform: translateX(4.8%) scale(1.1); transform-origin: 50% 45%; }
+.shot .cstage[data-cs="l3"] .stage { transform: translate(3%, 5%) scale(1.45); }
+.shot .cstage[data-cs="ho"] .ctile.screen:nth-of-type(2), .shot .cstage[data-cs="ho"] .ctile.screen:nth-of-type(3) { top: 8% !important; }
