@@ -5,17 +5,14 @@
   const V2 = true; /* the page ships as V2 only */
   window.__mountStage = (id, el, ctl) => mount(byId(id), el, ctl);
   const TINT = false; /* colored blurred backgrounds behind project images; false = the plain gray stages */
-  const SOLO = false;
-  const CTINT = true; /* cards sit in a box with a soft version of the project's color gradient */ /* stacked panels show only their biggest image, centered; wallpaper panels stay wallpaper */
+  const SOLO = false; /* true = stacked panels show only their biggest image, centered; wallpaper panels stay wallpaper */
+  const CTINT = true; /* cards sit in a box over a soft blue blur taken from the work (false = plain gray) */
   const CARD = { yt: "box", ys: "wall", ho: "nobox", z1: "wall", v2: "nobox", z4: "nobox", l3: "nobox", v1: "wall" };
   /* card backgrounds: zoom into the most colorful patch of one of the project's own images (a photo, a chart), then blur it.
      [image, x, y] with x and y the patch's center, 0 to 1 (picked by measuring color in a 12 x 12 grid) */
-  const BLUR = {
-    yt: ["img/yahoo-trending-srp2.webp", .21, .46], ys: ["img/yahoo-st-weather.webp", .71, .88],
-    ho: ["img/onb-coach-tile.webp", .46, .21], z1: ["img/hinge-fc-15-sideways-complete.webp", .13, .13],
-    v2: ["img/hinge-ai-plan.webp", .46, .13], z4: ["img/opentable-tickets-phone.webp", .79, .88],
-    l3: ["img/hinge-uxr-handbook.webp", .71, .38], v1: ["img/hinge-vision-09.webp", .46, .79],
-  };
+  const BLUE = [["img/yahoo-trending-srp2.webp", .21, .46], ["img/yahoo-st-weather.webp", .71, .88], ["img/onb-coach-tile.webp", .46, .21]];
+  /* every row uses the same three soft blues, left to right, taken from the top row's own images */
+  const BLUR = { yt: BLUE[0], ys: BLUE[1], ho: BLUE[2], z1: BLUE[0], v2: BLUE[1], z4: BLUE[2], l3: BLUE[0], v1: BLUE[1] };
   const blurBg = p => {
     const b = BLUR[p.id], k = 5;
     if (!b) return `background-image:url(${(p.stage.frames && p.stage.frames[0] && p.stage.frames[0].img) || p.thumb || p.img})`;
