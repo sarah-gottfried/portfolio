@@ -570,13 +570,11 @@ window.SECTIONS_V2 = [
     claim: "I grow designers",
     sub: "Even as an IC, I’ve spent years hiring and developing designers.",
     points: [
-      /* two columns that read down: the first three on the left, the last three on the right */
+      /* two columns that read down: the first two on the left, the last two on the right */
       "Helped grow Hinge Health’s design team from 4 to 32, sourcing candidates and interviewing 130+",
-      "When my team had no manager, I sourced and contacted candidates and partnered with the people manager to bring them on",
       "Top 1% of mentors on ADPList (July 2024)",
       "Wrote the design interview process every interviewer used at Lyft and Hinge Health",
       "Advised startups as a UX mentor in Google’s Launchpad Accelerator, 2017–2019",
-      "Mentor in Yahoo’s mentorship program",
     ] },
 ];
 /* only these appear under "More work" in V2, in this order */
