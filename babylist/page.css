@@ -1737,3 +1737,10 @@ body.gallery .shot.tinted { background: #efede9; }
 .shot .cstage[data-cs="ho"] .ctile.bp { display: none; }
 .shot .cstage[data-cs="ho"] .ctile.screen:nth-of-type(2) { left: 9% !important; top: 13% !important; width: 54% !important; }
 .shot .cstage[data-cs="ho"] .ctile.screen:nth-of-type(3) { left: 66% !important; top: 13% !important; width: 26% !important; }
+
+/* Hover: the whole card lifts; nothing inside moves (the arrow's nudge rule also matched the front image, whose class is "go") */
+.work button:hover .shot .go span, .work button:focus-visible .shot .go span { transform: none; }
+/* Start with the vision: just the launched Taylor Swift results page, big and centered */
+.shot .cstage[data-cs="yt"] .stage { transform: none; }
+.shot .cstage[data-cs="yt"] .spiece:nth-of-type(1), .shot .cstage[data-cs="yt"] .spiece:nth-of-type(2) { display: none; }
+.shot .cstage[data-cs="yt"] .spiece:nth-of-type(3) { --fx: .5 !important; --fy: .37 !important; --fs: .96 !important; --px: .5 !important; --py: .37 !important; --ps: .96 !important; }
