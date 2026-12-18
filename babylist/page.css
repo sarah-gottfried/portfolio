@@ -1694,3 +1694,6 @@ body.gallery .shot.tinted { background: #efede9; }
 .shot .bblur { position: absolute; inset: -18%; z-index: 0; background-size: cover; background-position: center;
   filter: blur(clamp(28px, 3.2vw, 48px)) saturate(.85); transform: scale(1.1); opacity: .9; pointer-events: none; }
 .shot .bblur::after { content: ""; position: absolute; inset: 0; background: rgba(250, 248, 245, .38); }
+/* the zoomed patch carries real color: let it show, lightly softened */
+.shot .bblur { background-size: 500%; filter: blur(clamp(22px, 2.6vw, 40px)) saturate(1.15); opacity: 1; }
+.shot .bblur::after { background: rgba(250, 248, 245, .22); }

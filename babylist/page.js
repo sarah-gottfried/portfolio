@@ -8,6 +8,20 @@
   const SOLO = false;
   const CTINT = true; /* cards sit in a box with a soft version of the project's color gradient */ /* stacked panels show only their biggest image, centered; wallpaper panels stay wallpaper */
   const CARD = { yt: "box", ys: "wall", ho: "nobox", z1: "wall", v2: "nobox", z4: "nobox", l3: "nobox", v1: "wall" };
+  /* card backgrounds: zoom into the most colorful patch of one of the project's own images (a photo, a chart), then blur it.
+     [image, x, y] with x and y the patch's center, 0 to 1 (picked by measuring color in a 12 x 12 grid) */
+  const BLUR = {
+    yt: ["img/yahoo-trending-srp2.webp", .21, .46], ys: ["img/yahoo-st-weather.webp", .71, .88],
+    ho: ["img/onb-coach-tile.webp", .46, .21], z1: ["img/hinge-fc-15-sideways-complete.webp", .13, .13],
+    v2: ["img/hinge-ai-plan.webp", .46, .13], z4: ["img/opentable-tickets-phone.webp", .79, .88],
+    l3: ["img/hinge-uxr-handbook.webp", .71, .38], v1: ["img/hinge-vision-09.webp", .46, .79],
+  };
+  const blurBg = p => {
+    const b = BLUR[p.id], k = 5;
+    if (!b) return `background-image:url(${(p.stage.frames && p.stage.frames[0] && p.stage.frames[0].img) || p.thumb || p.img})`;
+    const pos = v => (Math.min(1, Math.max(0, (v * k - .5) / (k - 1))) * 100).toFixed(1) + "%";
+    return `background-image:url(${b[0]});background-size:${k * 100}%;background-position:${pos(b[1])} ${pos(b[2])}`;
+  };
   const CYCLE = false; /* sections show only bold lines and cycle through one open item; false = the full list (tag babylist-full-v2) */
   const P = window.PROJECTS, S = V2 ? window.SECTIONS_V2 : window.SECTIONS;
   if (V2 && window.HERO_V2) { $(".hero .lede").textContent = window.HERO_V2.lede; $(".hero .note").textContent = window.HERO_V2.note; $(".hero .note").hidden = !window.HERO_V2.note;
@@ -114,7 +128,7 @@
       : s.work
       ? `<div class="split">${stack}<ul class="work">${s.work.map(byId).map((p, i, all) => `
           <li${i === 0 ? ' class="lead"' : ""}><button type="button" data-open="${p.id}" aria-haspopup="dialog">
-            <span data-co="${(p.company || "").toLowerCase().replace(/[^a-z]+/g, "")}" class="shot${CARD[p.id] && p.stage ? " cardstage cs-" + CARD[p.id] : ""}${p.img ? "" : " blank"}${p.thumb ? " fit-crop" : p.fit ? " fit-" + p.fit : ""}${p.stage && CTINT && p.stage.bg ? " tinted" : ""}"${p.stage && CTINT && p.stage.bg ? ` style="--c1:${p.stage.bg[0]};--c2:${p.stage.bg[1]};--c3:${p.stage.bg[2]};--c4:${p.stage.bg[3]}"` : ""}>${p.stage && CTINT && p.stage.bg ? `<span class="bblur" aria-hidden="true" style="background-image:url(${(p.stage.frames && p.stage.frames[0] && p.stage.frames[0].img) || p.thumb || p.img})"></span>` : ""}${CARD[p.id] && p.stage ? `<span class="cstage" data-cs="${p.id}" role="img" aria-label="${esc(p.alt || p.name || "")}"></span>` : p.thumb ? `<img src="${p.thumb}" alt="${esc(p.alt)}" loading="lazy" class="crop">` : media(p, 1000)}${logo(p) ? `<span class="shot-logo" aria-hidden="true">${logo(p).replace(/alt="[^"]*"/, 'alt=""')}</span>` : ""}<span class="peek" aria-hidden="true">Open project</span></span>
+            <span data-co="${(p.company || "").toLowerCase().replace(/[^a-z]+/g, "")}" class="shot${CARD[p.id] && p.stage ? " cardstage cs-" + CARD[p.id] : ""}${p.img ? "" : " blank"}${p.thumb ? " fit-crop" : p.fit ? " fit-" + p.fit : ""}${p.stage && CTINT && p.stage.bg ? " tinted" : ""}"${p.stage && CTINT && p.stage.bg ? ` style="--c1:${p.stage.bg[0]};--c2:${p.stage.bg[1]};--c3:${p.stage.bg[2]};--c4:${p.stage.bg[3]}"` : ""}>${p.stage && CTINT && p.stage.bg ? `<span class="bblur" aria-hidden="true" style="${blurBg(p)}"></span>` : ""}${CARD[p.id] && p.stage ? `<span class="cstage" data-cs="${p.id}" role="img" aria-label="${esc(p.alt || p.name || "")}"></span>` : p.thumb ? `<img src="${p.thumb}" alt="${esc(p.alt)}" loading="lazy" class="crop">` : media(p, 1000)}${logo(p) ? `<span class="shot-logo" aria-hidden="true">${logo(p).replace(/alt="[^"]*"/, 'alt=""')}</span>` : ""}<span class="peek" aria-hidden="true">Open project</span></span>
             <span class="cap">${logo(p) ? `<span class="cl">${logo(p)}</span>` : ""}<span class="ttl"><span class="n">${esc((s.names || {})[p.id] || p.name || p.title)}</span><span class="co">${esc(meta(p))}${p.year ? "" : ` <span class="todo">year?</span>`}</span></span><span class="d"><strong>${rv((s.names || {})[p.id] || p.name || p.title, (RV.names || {})[p.id])}</strong> <span class="dt">${rv(p.why, (RV.why || {})[p.id])}</span></span>${(p.fill || []).map(f => `<span class="fill"><span class="todo">${esc(f)}</span></span>`).join("")}<span class="m"><span>${esc(meta(p))}</span>${p.year ? "" : ` <span class="todo">add year</span>`}</span><span class="go"><span class="go-t">See the work</span> <span aria-hidden="true">→</span></span></span>
           </button></li>`).join("")}</ul></div>`
       : `<ul class="points" style="--rows:${Math.ceil(s.points.length / 2)}">${s.points.map((t, i) =>
