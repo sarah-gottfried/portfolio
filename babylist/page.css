@@ -1665,3 +1665,4 @@ body.gallery .work button:hover .shot.cs-nobox, body.gallery .work button:focus-
 .btn.copy:hover .ci, .btn.copy:focus-visible .ci { opacity: 1; }
 .stage.still .smask { animation: none !important; opacity: 0 !important; }
 .stage.still .wcenter img { border-radius: clamp(6px, 1cqw, 10px); box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 24px 50px -20px rgba(0,0,0,.45); }
+.btn.copy:hover, .btn.copy:focus-visible { opacity: 1; }
