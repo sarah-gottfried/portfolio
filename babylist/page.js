@@ -54,6 +54,9 @@
     "Lyft": "Lyft offers rides where and when you need them. As product designer, I owned rider and driver support.",
     "OpenTable": "OpenTable offers reservations at the world’s best restaurants. As lead product designer, I worked on the toughest problems for restaurant hosts and general managers.",
   };
+  const CO_INTRO = {
+    "Hinge Health": "Hinge Health offers virtual physical therapy for joint and muscle pain, usually as a free benefit through an employer or health plan.",
+  };
   const CO_RE = /\b(Hinge Health|Yahoo|Lyft|OpenTable)\b/g;
   const tipify = root => {
     if (!root) return;
@@ -151,7 +154,13 @@
 
   const order = [...[...used].map(byId), ...rest];
 
-  [".hero .lede", ".hero .note", "#sections", "#more"].forEach(sel => tipify($(sel)));
+  /* the logos across the top: hover or focus shows what each company is */
+  $$(".logos li").forEach(li => {
+    const im = $("img", li), k = im && Object.keys(ABOUT).find(c => c === im.alt);
+    if (!k) return;
+    li.classList.add("co-tip", "logo-tip"); li.dataset.tip = ABOUT[k]; li.tabIndex = 0;
+    const sr = document.createElement("span"); sr.className = "vh"; sr.textContent = ` (${ABOUT[k]})`; li.append(sr);
+  });
   /* underline only the first mention of each company in a block, so it stays quiet */
   function firstOnly(root) { const seen = new Set();
     root.querySelectorAll(".co-tip").forEach(t => { const k = t.dataset.tip;
@@ -337,6 +346,9 @@
     mount(p, $("#p-media"), fill);
     $("#p-title").textContent = p.title;
     $("#p-why").textContent = p.why;
+    let ab = $("#p-about");
+    if (!ab) { ab = document.createElement("p"); ab.id = "p-about"; ab.className = "p-about"; $("#p-why").after(ab); }
+    ab.textContent = CO_INTRO[p.company] || ""; ab.hidden = !CO_INTRO[p.company];
 
     const g = p.glance || {};
     const fact = (k, label, v) => v ? `<div><dt>${label}</dt><dd${todo(p, k)}>${esc(v)}</dd></div>` : "";
@@ -352,7 +364,7 @@
 
     const subj = encodeURIComponent(`Walkthrough request (Babylist): ${p.title}`);
     $("#p-gmail").href = `https://mail.google.com/mail/?view=cm&to=${EMAIL}&su=${subj}`;
-    ["#p-meta", "#p-why", "#p-story"].forEach(sel => tipify($(sel))); firstOnly($(".panel-in", dlg));
+    firstOnly($(".panel-in", dlg));
     $(".panel-in", dlg).scrollTop = 0; dlg.scrollTop = 0;
   }
   function open(id) {
