@@ -1666,3 +1666,25 @@ body.gallery .work button:hover .shot.cs-nobox, body.gallery .work button:focus-
 .stage.still .smask { animation: none !important; opacity: 0 !important; }
 .stage.still .wcenter img { border-radius: clamp(6px, 1cqw, 10px); box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 24px 50px -20px rgba(0,0,0,.45); }
 .btn.copy:hover, .btn.copy:focus-visible { opacity: 1; }
+
+/* Cards: every image sits in a box with a soft, muted version of its project's gradient */
+body.gallery .shot.tinted, body.gallery .shot.tinted.cs-nobox { background: color-mix(in srgb, var(--c2) 22%, #f4f2ee); overflow: hidden; }
+body.gallery .shot.tinted > .dbg i { opacity: .45; filter: blur(clamp(30px, 4vw, 60px)) saturate(.7); }
+body.gallery .shot.tinted > .dbg::after { opacity: .12; }
+body.gallery .shot.tinted .cstage { z-index: 1; }
+body.gallery .work button:hover .shot.cs-nobox, body.gallery .work button:focus-visible .shot.cs-nobox { box-shadow: 0 22px 40px -18px rgba(20,16,40,.35), 0 6px 14px -8px rgba(20,16,40,.2); }
+/* quieter shadows on the pieces inside the cards */
+.shot .cstage .sbody, .shot .cstage .wcol img, .shot .cstage .ctile, .shot .cstage .wcenter img, .shot .cstage .swin { box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 18px -12px rgba(0,0,0,.28) !important; }
+.shot .cstage .spiece::after { display: none; }
+
+/* Logos: off the images, back under the description */
+body.gallery .shot-logo { display: none; }
+body.gallery .work .cap .cl { display: flex; align-items: center; height: 1.5rem; margin: .85rem 0 0; }
+body.gallery .work .cap .cl .co-logo[data-co="Yahoo"] { height: .85rem; }
+body.gallery .work .cap .cl .co-logo[data-co="Hinge Health"] { height: 1.35rem; }
+body.gallery .work .cap .cl .co-logo[data-co="OpenTable"] { height: 1rem; }
+
+/* Every bold line holds two lines in the three-across layout, so the descriptions start level across a row */
+@media (min-width: 761px) { body.gallery .work .cap .d strong { min-height: calc(2em * 1.45); } }
+body.gallery .shot.tinted > .dbg { background: color-mix(in srgb, var(--c2) 32%, #ebe8e3); }
+body.gallery .shot.tinted > .dbg i { opacity: .5; filter: blur(clamp(30px, 4vw, 60px)) saturate(.6); }
