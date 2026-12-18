@@ -428,21 +428,7 @@
   }));
 })();
 
-/* Images / Text only toggle (remembered on this device) */
-(function () {
-  const btns = document.querySelectorAll(".view:not(.version) button");
-  function set(v) {
-    document.body.classList.toggle("text-only", v === "text");
-    document.body.classList.toggle("hybrid", v === "hybrid");
-    document.body.classList.toggle("gallery", v === "images");
-    document.body.classList.toggle("collage", v === "collage");
-    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
-    try { localStorage.setItem("layout", v); } catch (e) {}
-  }
-  btns.forEach(b => b.addEventListener("click", () => set(b.dataset.view)));
-  let saved = null; try { saved = localStorage.getItem("layout"); } catch (e) {}
-  if (btns.length) set(saved === "text" ? "text" : "images");
-})();
+/* (the Cards / List toggle is gone: the page always shows cards) */
 
 /* Collage view: hovering a row (or its picture) brings that picture to the center of the group */
 (function () {
