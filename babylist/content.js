@@ -571,7 +571,7 @@ window.SECTIONS_V2 = [
     sub: "Even as an IC, I’ve spent years hiring and developing designers.",
     points: [
       /* two columns that read down: the first three on the left, the last three on the right */
-      "Helped grow Hinge Health’s design team from 4 to 32, interviewing 130+ candidates",
+      "Helped grow Hinge Health’s design team from 4 to 32, sourcing candidates and interviewing 130+",
       "When my team had no manager, I sourced and contacted candidates and partnered with the people manager to bring them on",
       "Top 1% of mentors on ADPList (July 2024)",
       "Wrote the design interview process every interviewer used at Lyft and Hinge Health",
