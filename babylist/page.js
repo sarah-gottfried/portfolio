@@ -4,6 +4,8 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const V2 = true; /* the page ships as V2 only */
   window.__mountStage = (id, el, ctl) => mount(byId(id), el, ctl);
+  const TINT = false; /* colored blurred backgrounds behind project images; false = the plain gray stages */
+  const SOLO = true; /* stacked panels show only their biggest image, centered; wallpaper panels stay wallpaper */
   const CYCLE = false; /* sections show only bold lines and cycle through one open item; false = the full list (tag babylist-full-v2) */
   const P = window.PROJECTS, S = V2 ? window.SECTIONS_V2 : window.SECTIONS;
   if (V2 && window.HERO_V2) { $(".hero .lede").textContent = window.HERO_V2.lede; $(".hero .note").textContent = window.HERO_V2.note; $(".hero .note").hidden = !window.HERO_V2.note;
@@ -104,7 +106,7 @@
       : s.work
       ? `<div class="split">${stack}<ul class="work">${s.work.map(byId).map((p, i, all) => `
           <li${i === 0 ? ' class="lead"' : ""}><button type="button" data-open="${p.id}" aria-haspopup="dialog">
-            <span data-co="${(p.company || "").toLowerCase().replace(/[^a-z]+/g, "")}" class="shot${p.img ? "" : " blank"}${p.thumb ? " fit-crop" : p.fit ? " fit-" + p.fit : ""}${p.stage && p.stage.bg ? " tinted" : ""}"${p.stage && p.stage.bg ? ` style="--c1:${p.stage.bg[0]};--c2:${p.stage.bg[1]};--c3:${p.stage.bg[2]};--c4:${p.stage.bg[3]}"` : ""}>${p.stage && p.stage.bg ? `<span class="dbg" aria-hidden="true"><i></i><i></i><i></i></span>` : ""}${p.thumb ? `<img src="${p.thumb}" alt="${esc(p.alt)}" loading="lazy" class="crop">` : media(p, 1000)}${logo(p) ? `<span class="shot-logo" aria-hidden="true">${logo(p).replace(/alt="[^"]*"/, 'alt=""')}</span>` : ""}<span class="peek" aria-hidden="true">Open project</span></span>
+            <span data-co="${(p.company || "").toLowerCase().replace(/[^a-z]+/g, "")}" class="shot${p.img ? "" : " blank"}${p.thumb ? " fit-crop" : p.fit ? " fit-" + p.fit : ""}${p.stage && TINT && p.stage.bg ? " tinted" : ""}"${p.stage && TINT && p.stage.bg ? ` style="--c1:${p.stage.bg[0]};--c2:${p.stage.bg[1]};--c3:${p.stage.bg[2]};--c4:${p.stage.bg[3]}"` : ""}>${p.stage && TINT && p.stage.bg ? `<span class="dbg" aria-hidden="true"><i></i><i></i><i></i></span>` : ""}${p.thumb ? `<img src="${p.thumb}" alt="${esc(p.alt)}" loading="lazy" class="crop">` : media(p, 1000)}${logo(p) ? `<span class="shot-logo" aria-hidden="true">${logo(p).replace(/alt="[^"]*"/, 'alt=""')}</span>` : ""}<span class="peek" aria-hidden="true">Open project</span></span>
             <span class="cap">${logo(p) ? `<span class="cl">${logo(p)}</span>` : ""}<span class="ttl"><span class="n">${esc((s.names || {})[p.id] || p.name || p.title)}</span><span class="co">${esc(meta(p))}${p.year ? "" : ` <span class="todo">year?</span>`}</span></span><span class="d"><strong>${rv((s.names || {})[p.id] || p.name || p.title, (RV.names || {})[p.id])}</strong> <span class="dt">${rv(p.why, (RV.why || {})[p.id])}</span></span>${(p.fill || []).map(f => `<span class="fill"><span class="todo">${esc(f)}</span></span>`).join("")}<span class="m"><span>${esc(meta(p))}</span>${p.year ? "" : ` <span class="todo">add year</span>`}</span><span class="go"><span class="go-t">See the work</span> <span aria-hidden="true">→</span></span></span>
           </button></li>`).join("")}</ul></div>`
       : `<ul class="points" style="--rows:${Math.ceil(s.points.length / 2)}">${s.points.map((t, i) =>
@@ -169,7 +171,7 @@
     if (p.stage && p.stage.wall) {
       /* Wallpaper: every screenshot whole, tiled in tilted columns; they drift in, then the wall slowly pans */
       const fr = p.stage.frames, cols = p.stage.wall;
-      m.innerHTML = `<div class="stage wall${p.stage.wallClass ? " " + p.stage.wallClass : ""}${p.stage.bg ? " tinted" : ""}" role="img" aria-label="${esc((p.stage.wallCenter ? [p.stage.wallCenter] : []).concat(fr, p.stage.over || []).map(f => f.alt).join(". "))}"${p.stage.bg ? ` style="--c1:${p.stage.bg[0]};--c2:${p.stage.bg[1]};--c3:${p.stage.bg[2]};--c4:${p.stage.bg[3]}"` : ""}>${p.stage.bg ? `<span class="dbg" aria-hidden="true"><i></i><i></i><i></i></span>` : ""}<div class="wtrack"${p.stage.wallW ? ` style="width:${p.stage.wallW}%"` : ""}>${(p.stage.collage || []).map(([n, x, y, w, r = 0], q) => { const f = fr[n]; return `<img src="${f.img}" class="ctile${f.cls ? " " + f.cls : ""}" alt="" decoding="async" style="--i:${q};--r:${r}deg;left:${(x * 100).toFixed(2)}%;top:${(y * 100).toFixed(2)}%;width:${(w * 100).toFixed(2)}%;aspect-ratio:${f.ar || f.size[0] / f.size[1]}">`; }).join("")}${cols.map((col, c) =>
+      m.innerHTML = `<div class="stage wall${p.stage.wallClass ? " " + p.stage.wallClass : ""}${TINT && p.stage.bg ? " tinted" : ""}" role="img" aria-label="${esc((p.stage.wallCenter ? [p.stage.wallCenter] : []).concat(fr, p.stage.over || []).map(f => f.alt).join(". "))}"${TINT && p.stage.bg ? ` style="--c1:${p.stage.bg[0]};--c2:${p.stage.bg[1]};--c3:${p.stage.bg[2]};--c4:${p.stage.bg[3]}"` : ""}>${TINT && p.stage.bg ? `<span class="dbg" aria-hidden="true"><i></i><i></i><i></i></span>` : ""}<div class="wtrack"${p.stage.wallW ? ` style="width:${p.stage.wallW}%"` : ""}>${(p.stage.collage || []).map(([n, x, y, w, r = 0], q) => { const f = fr[n]; return `<img src="${f.img}" class="ctile${f.cls ? " " + f.cls : ""}" alt="" decoding="async" style="--i:${q};--r:${r}deg;left:${(x * 100).toFixed(2)}%;top:${(y * 100).toFixed(2)}%;width:${(w * 100).toFixed(2)}%;aspect-ratio:${f.ar || f.size[0] / f.size[1]}">`; }).join("")}${cols.map((col, c) =>
         `<div class="wcol" style="--c:${c}${p.stage.wallOff ? `;margin-top:${p.stage.wallOff[c]}cqw` : ""}">${col.map(k => fr[k]).map((f, r) =>
           `<img ${f.rast ? `data-k="${fr.indexOf(f)}"` : `src="${f.img}"`}${f.cls ? ` class="${f.cls}"` : ""} alt="" decoding="async" style="--i:${c * 2 + r};aspect-ratio:${p.stage.wallAr || f.size[0] / f.size[1]}">`).join("")}</div>`).join("")}${p.stage.wallCenter ? `<span class="wcenter" style="--w:${p.stage.wallCenter.w};--x:${p.stage.wallCenter.x ?? .5};--y:${p.stage.wallCenter.y ?? .5}"><img src="${p.stage.wallCenter.img}" alt="" decoding="async" style="aspect-ratio:${p.stage.wallCenter.ar}"></span>` : ""}</div>${(p.stage.over || []).length ? `<div class="wover">${p.stage.over.map((f, k) => {
         const [x, y, w, h] = f.crop, ar = (w * f.size[0]) / (h * f.size[1]), pc = v => (v * 100).toFixed(3) + "%";
@@ -242,9 +244,17 @@
       });
     } else if (p.stage) {
       /* Cropped pieces of the work arrive one at a time and stack, each settling from a slight rotation */
-      const fr = p.stage.frames, hold = (p.stage.hold || 5) * 1000, pc = v => (v * 100).toFixed(3) + "%";
-      m.innerHTML = `<div class="stage${p.stage.carousel ? " carousel" : ""}${p.stage.drift ? " drift" : ""}${p.stage.short ? " short" : ""}${p.stage.fan ? " fan" : ""}${p.stage.gentle ? " gentle" : ""}${p.stage.bg ? " tinted" : ""}" role="group" aria-roledescription="${p.stage.carousel ? "carousel" : "slideshow"}" aria-label="${esc(p.title)}"${p.stage.bg ? ` style="--c1:${p.stage.bg[0]};--c2:${p.stage.bg[1]};--c3:${p.stage.bg[2]};--c4:${p.stage.bg[3]}"` : ""}>
-        ${p.stage.bg ? `<span class="dbg" aria-hidden="true"><i></i><i></i><i></i></span>` : ""}
+      let fr = p.stage.frames;
+      const solo = SOLO && fr.length > 1;
+      if (solo) {
+        const area = f => f.size[0] * f.crop[2] * f.size[1] * f.crop[3];
+        const big = fr.reduce((a, f) => area(f) > area(a) ? f : a);
+        const sc = Math.min(1.12, Math.max(0.95, (big.front || [0, 0, 1])[2]));
+        fr = [{ ...big, notag: true, hold: null, front: [0.5, 0.47, sc], past: [0.5, 0.47, sc, 0] }];
+      }
+      const hold = (p.stage.hold || 5) * 1000, pc = v => (v * 100).toFixed(3) + "%";
+      m.innerHTML = `<div class="stage${solo || fr.length === 1 ? " solo" : ""}${p.stage.carousel ? " carousel" : ""}${p.stage.drift ? " drift" : ""}${p.stage.short ? " short" : ""}${p.stage.fan ? " fan" : ""}${p.stage.gentle ? " gentle" : ""}${TINT && p.stage.bg ? " tinted" : ""}" role="group" aria-roledescription="${p.stage.carousel ? "carousel" : "slideshow"}" aria-label="${esc(p.title)}"${TINT && p.stage.bg ? ` style="--c1:${p.stage.bg[0]};--c2:${p.stage.bg[1]};--c3:${p.stage.bg[2]};--c4:${p.stage.bg[3]}"` : ""}>
+        ${TINT && p.stage.bg ? `<span class="dbg" aria-hidden="true"><i></i><i></i><i></i></span>` : ""}
         ${fr.map((f, i) => {
           const [x, y, w, h] = f.crop, ar = (w * f.size[0]) / (h * f.size[1]);
           /* fade every edge into the stage: cropped edges fade further than the page's own edges */
@@ -263,6 +273,12 @@
         <div class="steps">${fr.map((f, i) => `<button type="button" data-i="${i}" aria-label="${esc(f.label)}"></button>`).join("")}</div>
       </div>`;
       const st = $(".stage", m), pieces = $$(".spiece", st), dots = $$(".steps button", st), cap = $(".scap", st);
+      if (st.classList.contains("solo")) {
+        /* one image, centered and sized to fit the stage whole: nothing cut off at the bottom */
+        const f0 = fr[0], ar = (f0.crop[2] * f0.size[0]) / (f0.crop[3] * f0.size[1]);
+        const fit = () => { const W = st.clientWidth, H = st.clientHeight; if (W && H) pieces[0].style.width = Math.min(W * 0.84, H * 0.8 * ar) + "px"; };
+        fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(st);
+      }
       const show = i => {
         pieces.forEach((f, k) => {
           f.classList.toggle("on", k === i); f.classList.toggle("past", k < i);
@@ -288,7 +304,7 @@
       });
       dots.forEach((d, k) => d.addEventListener("click", () => { cap.setAttribute("aria-live", "polite"); clearTimeout(ctl.zt); if (loop) auto(k); else show(k); }));
     }
-    if (p.stage && (p.stage.wall || p.stage.drift) && !reduce) {
+    if (p.stage && (p.stage.wall || (p.stage.drift && !SOLO)) && !reduce) {
       const pb = document.createElement("button"); pb.type = "button"; pb.className = "mpause";
       const set = () => { m.classList.toggle("paused", motionPaused); pb.setAttribute("aria-label", motionPaused ? "Play animation" : "Pause animation"); pb.innerHTML = motionPaused ? ICON_PLAY : ICON_PAUSE; };
       pb.addEventListener("click", () => { motionPaused = !motionPaused; set(); });
