@@ -1719,3 +1719,21 @@ body.gallery .shot.tinted { background: #efede9; }
 @media (min-width: 761px) { body.gallery #lead .work .cap .d strong { min-height: 0; } }
 /* still cards: the reveal mask belongs to the animation; with no animation it would hide the screen */
 .stage.still .swin { -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* Card crops, round 2: shallower crops; Set a strategy sits low without cutting off */
+.shot .cstage[data-cs="yt"] .stage { transform: translateY(6%); }
+.shot .cstage[data-cs="v2"] .stage { transform: translateY(5%); }
+.shot .cstage[data-cs="l3"] .stage { transform: translateY(9%) scale(1.45); }
+.shot .cstage[data-cs="z4"] .stage { transform: scale(1.1); transform-origin: 50% 45%; }
+.shot .cstage[data-cs="ho"] .stage { transform: none; }
+/* Start with the vision: the vision large in the middle, the two launched pieces tucked in front, lower left and lower right */
+.shot .cstage[data-cs="yt"] .spiece:nth-of-type(1) { --fx: 0.44 !important; --fy: 0.4 !important; --fs: 0.76 !important; --px: 0.44 !important; --py: 0.4 !important; --ps: 0.76 !important; }
+.shot .cstage[data-cs="yt"] .spiece:nth-of-type(2) { --fx: 0.86 !important; --fy: 0.5 !important; --fs: 0.56 !important; --px: 0.86 !important; --py: 0.5 !important; --ps: 0.56 !important; }
+.shot .cstage[data-cs="yt"] .spiece:nth-of-type(3) { --fx: 0.26 !important; --fy: 0.64 !important; --fs: 0.46 !important; --px: 0.26 !important; --py: 0.64 !important; --ps: 0.46 !important; }
+/* OpenTable: phone overlaps the iPad more, both sit higher */
+.shot .cstage[data-cs="z4"] .spiece:nth-of-type(1) { --fx: .44 !important; --fy: .4 !important; --px: .44 !important; --py: .4 !important; }
+.shot .cstage[data-cs="z4"] .spiece:nth-of-type(2) { --fx: .74 !important; --fy: .46 !important; }
+/* Onboarding: no service blueprint on the card, just the two screens, a little bigger and centered */
+.shot .cstage[data-cs="ho"] .ctile.bp { display: none; }
+.shot .cstage[data-cs="ho"] .ctile.screen:nth-of-type(2) { left: 9% !important; top: 13% !important; width: 54% !important; }
+.shot .cstage[data-cs="ho"] .ctile.screen:nth-of-type(3) { left: 66% !important; top: 13% !important; width: 26% !important; }
